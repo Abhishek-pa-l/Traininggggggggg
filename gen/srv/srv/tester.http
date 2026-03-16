@@ -1,0 +1,150 @@
+### GET the Service document
+http://localhost:4004/odata/v4/CatalogService
+Authorization: Basic yogi
+
+### GET the metadata of the service 
+http://localhost:4004/odata/v4/CatalogService/$metadata
+
+### GET call to show all employees data 
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet
+Authorization: Bearer eyJ0eXAiOiJKV1QiLCJqaWQiOiJnaGNlZTRCZlBOa3JRYUZhb2ZjZVd1YXgrbk5iN3ZHZ0kxUkhKUDFuTGVJPSIsImFsZyI6IlJTMjU2Iiwiamt1IjoiaHR0cHM6Ly85ZTk4Y2M3ZnRyaWFsLmF1dGhlbnRpY2F0aW9uLnVzMTAuaGFuYS5vbmRlbWFuZC5jb20vdG9rZW5fa2V5cyIsImtpZCI6ImRlZmF1bHQtand0LWtleS03MzA4YWFkZWE3In0.eyJzdWIiOiJiODc3NjAyZS04OTgwLTQ0MjUtYTU3My03MjJmZDU3M2FlMzYiLCJ4cy51c2VyLmF0dHJpYnV0ZXMiOnsiQmFua05hbWUiOlsiSERGQyBCYW5rIl0sIkNvdW50cnkiOlsiRGVsaGkiLCJNdW1iYWkiXX0sInVzZXJfbmFtZSI6InBhbGFrc2hheTIwMDNAZ21haWwuY29tIiwib3JpZ2luIjoic2FwLmRlZmF1bHQiLCJpc3MiOiJodHRwczovLzllOThjYzdmdHJpYWwuYXV0aGVudGljYXRpb24udXMxMC5oYW5hLm9uZGVtYW5kLmNvbS9vYXV0aC90b2tlbiIsInhzLnN5c3RlbS5hdHRyaWJ1dGVzIjp7InhzLnJvbGVjb2xsZWN0aW9ucyI6WyJTdWJhY2NvdW50IFNlcnZpY2UgQWRtaW5pc3RyYXRvciIsIlNBUCBIQU5BIENsb3VkIFZpZXdlciIsIlNBUCBIQU5BIENsb3VkIEFkbWluaXN0cmF0b3IiLCJTQVAgSEFOQSBDbG91ZCBEYXRhIFB1Ymxpc2hlciBWaWV3ZXIiLCJTdWJhY2NvdW50IFZpZXdlciIsIlNBUCBIQU5BIENsb3VkIERhdGEgUHVibGlzaGVyIEFkbWluaXN0cmF0b3IiLCJCdXNpbmVzc19BcHBsaWNhdGlvbl9TdHVkaW9fRGV2ZWxvcGVyIiwiQ2xvdWQgQ29ubmVjdG9yIEFkbWluaXN0cmF0b3IiLCJEZXN0aW5hdGlvbiBGcmFnbWVudCBBZG1pbmlzdHJhdG9yIiwiRGVzdGluYXRpb24gQWRtaW5pc3RyYXRvciIsIlJDX0FLU0hBWUNBUCIsIkJ1c2luZXNzX0FwcGxpY2F0aW9uX1N0dWRpb19FeHRlbnNpb25fRGVwbG95ZXIiLCJCdXNpbmVzc19BcHBsaWNhdGlvbl9TdHVkaW9fQWRtaW5pc3RyYXRvciIsIlN1YmFjY291bnQgQWRtaW5pc3RyYXRvciIsIkNvbm5lY3Rpdml0eSBhbmQgRGVzdGluYXRpb24gQWRtaW5pc3RyYXRvciIsIlNBUCBIQU5BIENsb3VkIFNlY3VyaXR5IEFkbWluaXN0cmF0b3IiXX0sImdpdmVuX25hbWUiOiJBa3NoYXkiLCJjbGllbnRfaWQiOiJzYi1teWNhcGFwcC05ZTk4Y2M3ZnRyaWFsLWRldiF0NjAyMTExIiwiYXVkIjpbInNiLW15Y2FwYXBwLTllOThjYzdmdHJpYWwtZGV2IXQ2MDIxMTEiLCJteWNhcGFwcC05ZTk4Y2M3ZnRyaWFsLWRldiF0NjAyMTExIiwib3BlbmlkIl0sImV4dF9hdHRyIjp7ImVuaGFuY2VyIjoiWFNVQUEiLCJzdWJhY2NvdW50aWQiOiIxZDYwNDdhYy1kYjYzLTRjYTktYTQ4Mi00NTVhYjA2YzUzZjMiLCJ6ZG4iOiI5ZTk4Y2M3ZnRyaWFsIn0sInVzZXJfdXVpZCI6IjExOWQ5Y2Y4LTliM2ItNDgyNi05MWIwLTU4NzdkYWUwMDg2MiIsInppZCI6IjFkNjA0N2FjLWRiNjMtNGNhOS1hNDgyLTQ1NWFiMDZjNTNmMyIsImdyYW50X3R5cGUiOiJwYXNzd29yZCIsInVzZXJfaWQiOiJiODc3NjAyZS04OTgwLTQ0MjUtYTU3My03MjJmZDU3M2FlMzYiLCJhenAiOiJzYi1teWNhcGFwcC05ZTk4Y2M3ZnRyaWFsLWRldiF0NjAyMTExIiwic2NvcGUiOlsibXljYXBhcHAtOWU5OGNjN2Z0cmlhbC1kZXYhdDYwMjExMS5EaXNwbGF5Iiwib3BlbmlkIl0sImF1dGhfdGltZSI6MTc3MjM1NTE2OSwiZXhwIjoxNzcyMzU2MDY5LCJmYW1pbHlfbmFtZSI6IlBhbCIsImlhdCI6MTc3MjM1NTE2OSwianRpIjoiNjMyMzM2MjkwNGRiNDQyOTliMzg2ZjJjMDEyMTk0ZmMiLCJlbWFpbCI6InBhbGFrc2hheTIwMDNAZ21haWwuY29tIiwicmV2X3NpZyI6ImQyYTNiNzhkIiwiY2lkIjoic2ItbXljYXBhcHAtOWU5OGNjN2Z0cmlhbC1kZXYhdDYwMjExMSJ9.GHlPCHO5cuKxrEhxqkhrZCwND3RdfmDqNlovcBzqc-fESS8cfzocwgoB55zx5eH-J7ktbx1PZu1HFOkj_ofGwYHogLefy84xphb_V8_Ds5pByfbGod7WrucxQfSRW0tSpFCww8ap1OghsGzj6602SijvK4UlqPcJDzVTJ9BlqygizElH6zLrXA8khNamN01_Oi4RnE11lCem-WMGRjKVmKOXfEZXoRFWMwVWwsWhEKLHQFZaconTjFALok9K1fp84UNq0R9EqzlDCt_gbrsBjs8-dM0f0xtyCFeyzFUdQyCKQhpjhLaW_tfmUlPjpsKYsMDKjIU-aJlrqH4kAHvoJg
+
+### Get the count of the employees - $count
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet/$count
+Authorization: Basic yashu:
+
+### GET call with pagination - $top , $skip
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet?$top=1&$skip=1
+
+### GET call to select few fields - $select
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet?$select=nameFirst,nameLast
+
+###GET call with filtering - $filter
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet?$filter=sex eq 'M'
+
+###GET call to load single employee data with use id
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet/e2222222-2222-2222-2222-222222222222
+
+### Another techinque to GET call to load single employee data with use id
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet('e2222222-2222-2222-2222-222222222222')
+
+### POST - to create new employee
+POST http://localhost:4004/odata/v4/CatalogService/EmployeeSet
+Content-Type: application/json
+
+{
+  "nameFirst": "Raman",
+  "nameMiddle": null,
+  "nameLast": "Pal",
+  "nameInitials": "Mr",
+  "sex": "M",
+  "language": null,
+  "phoneNumber": null,
+  "email": "raman@gmail.com",
+  "loginName": "raman",
+  "currency_code": "Eur",
+  "salaryAmount": 4444,
+  "accountNumber": "45415552",
+  "bankId": "4745552",
+  "bankName": "State Bank of India"
+}
+
+### PATCH - to update data 
+PATCH http://localhost:4004/odata/v4/CatalogService/EmployeeSet/e2222222-2222-2222-2222-222222222222
+Content-Type: application/json
+
+{
+    "salaryAmount" : 10007770,
+    "currency_code": "INR"
+}
+
+### DELETE - to remove the employee
+DELETE http://localhost:4004/odata/v4/CatalogService/EmployeeSet/679bff36-33fa-4189-b06b-7ed987d349a7
+
+
+
+### GET the product data
+http://localhost:4004/odata/v4/CatalogService/ProductSet
+
+
+### GET single product data
+http://localhost:4004/odata/v4/CatalogService/ProductSet/p1111111-1111-1111-1111-111111111111
+
+
+###GET product and its order data
+http://localhost:4004/odata/v4/CatalogService/ProductSet/p1111111-1111-1111-1111-111111111111?$expand=To_Items
+
+
+###GET All purchase order
+http://localhost:4004/odata/v4/CatalogService/POs
+
+###GET single Purchase order data
+http://localhost:4004/odata/v4/CatalogService/POs/po111111-1111-1111-1111-111111111111
+
+###
+PATCH http://localhost:4004/odata/v4/CatalogService/POs/po111111-1111-1111-1111-111111111111
+Content-Type: application/json
+
+   {
+      "CURRENCY_code": "EUR",
+      "GROSS_AMOUNT": 11000,
+      "NET_AMOUNT": 5500,
+      "TAX_AMOUNT": 500,
+    }
+
+###GET purchase order and its order items data 
+http://localhost:4004/odata/v4/CatalogService/POs/po121111111111111111111111111111?$expand=Items 
+
+###POST call to insert Purchase order and PO Items together
+POST http://localhost:4004/odata/v4/CatalogService/POs
+Content-Type: application/json
+
+{
+  "CURRENCY_code": null,
+  "GROSS_AMOUNT": null,
+  "NET_AMOUNT": null,
+  "TAX_AMOUNT": null,
+  "NODE_KEY": "po121111111111111111111111111111",
+  "PO_ID": "PO1010",
+  "PARTNER_GUID_NODE_KEY": "b1111111111111111111111111111111",
+  "LIFECYCLE_STATUS": "N",
+  "OVERALL_STATUS": "A",
+  "Items": [
+    {
+      "CURRENCY_code": null,
+      "GROSS_AMOUNT": null,
+      "NET_AMOUNT": null,
+      "TAX_AMOUNT": null,
+      "NODE_KEY": "poi11111111111111111111111111123",
+      "PARENT_KEY_NODE_KEY": "po121111111111111111111111111111",
+      "PO_ITEM_POS": 1,
+      "PRODUCT_GUID_NODE_KEY": "p1111111111111111111111111111111"
+    },
+    {
+      "CURRENCY_code": null,
+      "GROSS_AMOUNT": null,
+      "NET_AMOUNT": null,
+      "TAX_AMOUNT": null,
+      "NODE_KEY": "poi22222222222222222222222222233",
+      "PARENT_KEY_NODE_KEY": "po121111111111111111111111111111",
+      "PO_ITEM_POS": 2,
+      "PRODUCT_GUID_NODE_KEY": "p2222222222222222222222222222222"
+    }
+  ]
+}
+
+
+###calling the function non instance bound
+http://localhost:4004/odata/v4/CatalogService/getMostExpensiveOrder()
+
+###Trigger the action with instance bound
+POST http://localhost:4004/odata/v4/CatalogService/POs/po111111111111111111111111111111/CatalogService.boost
+Authorization: Basic yogi:
+Content-Type: application/json
+
+{}
+
+
+###GET custom entity data 
+http://localhost:4004/odata/v4/my/EmployeeSrv
+

@@ -1,0 +1,6 @@
+COLUMN TABLE akshay_db_master_abhishek (
+  khokher NVARCHAR(32) NOT NULL,
+  hobby NVARCHAR(32),
+  city NVARCHAR(40),
+  PRIMARY KEY(khokher)
+)

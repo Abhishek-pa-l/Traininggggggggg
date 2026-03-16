@@ -1,0 +1,3729 @@
+{
+  "namespace": "akshay.myviews",
+  "definitions": {
+    "akshay.myviews.CDSViews": {
+      "kind": "context"
+    },
+    "akshay.myviews.CDSViews.POWorklist": {
+      "kind": "entity",
+      "query": {
+        "SELECT": {
+          "from": {
+            "ref": [
+              "akshay.db.transaction.purchaseorder"
+            ]
+          },
+          "columns": [
+            {
+              "key": true,
+              "ref": [
+                "PO_ID"
+              ],
+              "as": "PurchaseOrderId"
+            },
+            {
+              "key": true,
+              "ref": [
+                "Items",
+                "PO_ITEM_POS"
+              ],
+              "as": "ItemPosition"
+            },
+            {
+              "ref": [
+                "PARTNER_GUID",
+                "BP_ID"
+              ],
+              "as": "PartnerId"
+            },
+            {
+              "ref": [
+                "PARTNER_GUID",
+                "COMPANY_NAME"
+              ],
+              "as": "CompanyName"
+            },
+            {
+              "ref": [
+                "Items",
+                "GROSS_AMOUNT"
+              ],
+              "as": "GrossAmount"
+            },
+            {
+              "ref": [
+                "Items",
+                "NET_AMOUNT"
+              ],
+              "as": "NetAmount"
+            },
+            {
+              "ref": [
+                "Items",
+                "TAX_AMOUNT"
+              ],
+              "as": "TaxAmount"
+            },
+            {
+              "ref": [
+                "Items",
+                "CURRENCY"
+              ],
+              "as": "CurrencyCode"
+            },
+            {
+              "ref": [
+                "OVERALL_STATUS"
+              ],
+              "as": "Status"
+            },
+            {
+              "ref": [
+                "Items",
+                "PRODUCT_GUID",
+                "CATEGORY"
+              ],
+              "as": "Category"
+            },
+            {
+              "ref": [
+                "Items",
+                "PRODUCT_GUID",
+                "DESCRIPTION"
+              ],
+              "as": "ProductName"
+            },
+            {
+              "ref": [
+                "PARTNER_GUID",
+                "ADDRESS_GUID",
+                "COUNTRY"
+              ],
+              "as": "Country"
+            },
+            {
+              "ref": [
+                "PARTNER_GUID",
+                "ADDRESS_GUID",
+                "CITY"
+              ],
+              "as": "City"
+            }
+          ]
+        }
+      },
+      "elements": {
+        "PurchaseOrderId": {
+          "@title": "{i18n>XLBL_POID}",
+          "key": true,
+          "type": "cds.String",
+          "length": 40
+        },
+        "ItemPosition": {
+          "@title": "{i18n>ITEMPOS}",
+          "key": true,
+          "type": "cds.Integer"
+        },
+        "PartnerId": {
+          "@title": "{i18n>XLBL_BPID}",
+          "type": "cds.String",
+          "length": 32
+        },
+        "CompanyName": {
+          "@title": "{i18n>XLBL_COMPANY}",
+          "type": "cds.String",
+          "length": 250
+        },
+        "GrossAmount": {
+          "@title": "{i18n>XLBL_GROSS}",
+          "@Semantics.amount.currencyCode": "CURRENCY_code",
+          "@sap.unit": "CURRENCY_code",
+          "type": "akshay.commons.AmountT",
+          "precision": 10,
+          "scale": 2
+        },
+        "NetAmount": {
+          "@title": "{i18n>XLBL_NET}",
+          "@Semantics.amount.currencyCode": "CURRENCY_code",
+          "@sap.unit": "CURRENCY_code",
+          "type": "akshay.commons.AmountT",
+          "precision": 10,
+          "scale": 2
+        },
+        "TaxAmount": {
+          "@title": "{i18n>XLBL_TAX}",
+          "@Semantics.amount.currencyCode": "CURRENCY_code",
+          "@sap.unit": "CURRENCY_code",
+          "type": "akshay.commons.AmountT",
+          "precision": 10,
+          "scale": 2
+        },
+        "CurrencyCode": {
+          "@title": "{i18n>XLBL_CURR}",
+          "@description": "{i18n>CurrencyCode.Description}",
+          "type": "Currency",
+          "target": "sap.common.Currencies",
+          "keys": [
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "Status": {
+          "@title": "{i18n>OVERALLSTATUS}",
+          "type": "cds.String",
+          "length": 1
+        },
+        "Category": {
+          "@title": "{i18n>XLBL_PRODCAT}",
+          "type": "cds.String",
+          "length": 32
+        },
+        "ProductName": {
+          "@title": "{i18n>XLBL_PRODDESC}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "Country": {
+          "@title": "{i18n>XLBL_COUNTRY}",
+          "type": "cds.String",
+          "length": 44
+        },
+        "City": {
+          "type": "cds.String",
+          "length": 44
+        }
+      }
+    },
+    "akshay.myviews.CDSViews.ProductHelpView": {
+      "kind": "entity",
+      "query": {
+        "SELECT": {
+          "from": {
+            "ref": [
+              "akshay.db.master.product"
+            ]
+          },
+          "columns": [
+            {
+              "ref": [
+                "PRODUCT_ID"
+              ],
+              "as": "ProductId"
+            },
+            {
+              "ref": [
+                "DESCRIPTION"
+              ],
+              "as": "Description"
+            },
+            {
+              "ref": [
+                "CATEGORY"
+              ],
+              "as": "Category"
+            },
+            {
+              "ref": [
+                "PRICE"
+              ],
+              "as": "Price"
+            },
+            {
+              "ref": [
+                "CURRENCY_CODE"
+              ],
+              "as": "CurrencyCode"
+            },
+            {
+              "ref": [
+                "SUPPLIER_GUID",
+                "COMPANY_NAME"
+              ],
+              "as": "SupplierName"
+            }
+          ]
+        }
+      },
+      "elements": {
+        "ProductId": {
+          "@EndUserText.Label": [
+            {
+              "language": "EN",
+              "text": "Product Id"
+            },
+            {
+              "language": "HI",
+              "text": "उत्पाद आयडी"
+            }
+          ],
+          "@title": "{i18n>XLBL_PRODID}",
+          "type": "cds.String",
+          "length": 28
+        },
+        "Description": {
+          "@EndUserText.Label": [
+            {
+              "language": "EN",
+              "text": "Description"
+            },
+            {
+              "language": "HI",
+              "text": "विवरण"
+            }
+          ],
+          "@title": "{i18n>XLBL_PRODDESC}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "Category": {
+          "@EndUserText.Label": [
+            {
+              "language": "EN",
+              "text": "Category"
+            },
+            {
+              "language": "HI",
+              "text": "वर्ग"
+            }
+          ],
+          "@title": "{i18n>XLBL_PRODCAT}",
+          "type": "cds.String",
+          "length": 32
+        },
+        "Price": {
+          "type": "cds.Decimal",
+          "precision": 15,
+          "scale": 2
+        },
+        "CurrencyCode": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "SupplierName": {
+          "@title": "{i18n>XLBL_COMPANY}",
+          "type": "cds.String",
+          "length": 250
+        }
+      }
+    },
+    "akshay.myviews.CDSViews.ItemView": {
+      "kind": "entity",
+      "query": {
+        "SELECT": {
+          "from": {
+            "ref": [
+              "akshay.db.transaction.poitems"
+            ]
+          },
+          "columns": [
+            {
+              "key": true,
+              "ref": [
+                "PARENT_KEY",
+                "PARTNER_GUID",
+                "NODE_KEY"
+              ],
+              "as": "SupplierId"
+            },
+            {
+              "key": true,
+              "ref": [
+                "PRODUCT_GUID",
+                "NODE_KEY"
+              ],
+              "as": "ProductKey"
+            },
+            {
+              "ref": [
+                "GROSS_AMOUNT"
+              ],
+              "as": "GrossAmount"
+            },
+            {
+              "ref": [
+                "NET_AMOUNT"
+              ],
+              "as": "NetAmount"
+            },
+            {
+              "ref": [
+                "TAX_AMOUNT"
+              ],
+              "as": "TaxAmount"
+            },
+            {
+              "ref": [
+                "CURRENCY"
+              ],
+              "as": "CurrencyCode"
+            },
+            {
+              "ref": [
+                "PARENT_KEY",
+                "OVERALL_STATUS"
+              ],
+              "as": "Status"
+            }
+          ]
+        }
+      },
+      "elements": {
+        "SupplierId": {
+          "@title": "{i18n>XLBL_BPKEY}",
+          "key": true,
+          "type": "akshay.commons.Guid",
+          "length": 32
+        },
+        "ProductKey": {
+          "@title": "{i18n>XLBL_PRODKEY}",
+          "key": true,
+          "type": "akshay.commons.Guid",
+          "length": 32
+        },
+        "GrossAmount": {
+          "@title": "{i18n>XLBL_GROSS}",
+          "@Semantics.amount.currencyCode": "CURRENCY_code",
+          "@sap.unit": "CURRENCY_code",
+          "type": "akshay.commons.AmountT",
+          "precision": 10,
+          "scale": 2
+        },
+        "NetAmount": {
+          "@title": "{i18n>XLBL_NET}",
+          "@Semantics.amount.currencyCode": "CURRENCY_code",
+          "@sap.unit": "CURRENCY_code",
+          "type": "akshay.commons.AmountT",
+          "precision": 10,
+          "scale": 2
+        },
+        "TaxAmount": {
+          "@title": "{i18n>XLBL_TAX}",
+          "@Semantics.amount.currencyCode": "CURRENCY_code",
+          "@sap.unit": "CURRENCY_code",
+          "type": "akshay.commons.AmountT",
+          "precision": 10,
+          "scale": 2
+        },
+        "CurrencyCode": {
+          "@title": "{i18n>XLBL_CURR}",
+          "@description": "{i18n>CurrencyCode.Description}",
+          "type": "Currency",
+          "target": "sap.common.Currencies",
+          "keys": [
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "Status": {
+          "@title": "{i18n>OVERALLSTATUS}",
+          "type": "cds.String",
+          "length": 1
+        }
+      }
+    },
+    "akshay.myviews.CDSViews.ProductView": {
+      "kind": "entity",
+      "query": {
+        "SELECT": {
+          "from": {
+            "ref": [
+              "akshay.db.master.product"
+            ]
+          },
+          "mixin": {
+            "PO_ITEMS": {
+              "type": "cds.Association",
+              "cardinality": {
+                "max": "*"
+              },
+              "target": "akshay.myviews.CDSViews.ItemView",
+              "on": [
+                {
+                  "ref": [
+                    "PO_ITEMS",
+                    "ProductKey"
+                  ]
+                },
+                "=",
+                {
+                  "ref": [
+                    "$projection",
+                    "ProductId"
+                  ]
+                }
+              ]
+            }
+          },
+          "columns": [
+            {
+              "ref": [
+                "NODE_KEY"
+              ],
+              "as": "ProductId"
+            },
+            {
+              "ref": [
+                "DESCRIPTION"
+              ],
+              "as": "ProductName"
+            },
+            {
+              "ref": [
+                "CATEGORY"
+              ],
+              "as": "Category"
+            },
+            {
+              "ref": [
+                "SUPPLIER_GUID",
+                "BP_ID"
+              ],
+              "as": "SupplierId"
+            },
+            {
+              "ref": [
+                "SUPPLIER_GUID",
+                "COMPANY_NAME"
+              ],
+              "as": "SupplierName"
+            },
+            {
+              "ref": [
+                "SUPPLIER_GUID",
+                "ADDRESS_GUID",
+                "COUNTRY"
+              ],
+              "as": "Country"
+            },
+            {
+              "ref": [
+                "PO_ITEMS"
+              ],
+              "as": "To_Items"
+            }
+          ]
+        }
+      },
+      "elements": {
+        "ProductId": {
+          "@title": "{i18n>XLBL_PRODKEY}",
+          "key": true,
+          "type": "akshay.commons.Guid",
+          "length": 32
+        },
+        "ProductName": {
+          "@title": "{i18n>XLBL_PRODDESC}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "Category": {
+          "@title": "{i18n>XLBL_PRODCAT}",
+          "type": "cds.String",
+          "length": 32
+        },
+        "SupplierId": {
+          "@title": "{i18n>XLBL_BPID}",
+          "type": "cds.String",
+          "length": 32
+        },
+        "SupplierName": {
+          "@title": "{i18n>XLBL_COMPANY}",
+          "type": "cds.String",
+          "length": 250
+        },
+        "Country": {
+          "@title": "{i18n>XLBL_COUNTRY}",
+          "type": "cds.String",
+          "length": 44
+        },
+        "To_Items": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "akshay.myviews.CDSViews.ItemView",
+          "on": [
+            {
+              "ref": [
+                "To_Items",
+                "ProductKey"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self",
+                "ProductId"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "akshay.myviews.CDSViews.CProductSalesAnalytics": {
+      "kind": "entity",
+      "query": {
+        "SELECT": {
+          "from": {
+            "ref": [
+              "akshay.myviews.CDSViews.ProductView"
+            ]
+          },
+          "columns": [
+            {
+              "key": true,
+              "ref": [
+                "ProductName"
+              ]
+            },
+            {
+              "ref": [
+                "Country"
+              ]
+            },
+            {
+              "func": "round",
+              "args": [
+                {
+                  "func": "sum",
+                  "args": [
+                    {
+                      "ref": [
+                        "To_Items",
+                        "GrossAmount"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "val": 2
+                }
+              ],
+              "as": "TotalPurchaseAmount",
+              "cast": {
+                "type": "cds.Decimal",
+                "precision": 15,
+                "scale": 2
+              }
+            },
+            {
+              "ref": [
+                "To_Items",
+                "CurrencyCode"
+              ]
+            }
+          ],
+          "groupBy": [
+            {
+              "ref": [
+                "ProductName"
+              ]
+            },
+            {
+              "ref": [
+                "Country"
+              ]
+            },
+            {
+              "ref": [
+                "To_Items",
+                "CurrencyCode"
+              ]
+            }
+          ]
+        }
+      },
+      "elements": {
+        "ProductName": {
+          "@title": "{i18n>XLBL_PRODDESC}",
+          "key": true,
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "Country": {
+          "@title": "{i18n>XLBL_COUNTRY}",
+          "type": "cds.String",
+          "length": 44
+        },
+        "TotalPurchaseAmount": {
+          "@Core.Computed": true,
+          "type": "cds.Decimal",
+          "precision": 15,
+          "scale": 2,
+          "$calc": true
+        },
+        "CurrencyCode": {
+          "@title": "{i18n>XLBL_CURR}",
+          "@description": "{i18n>CurrencyCode.Description}",
+          "type": "Currency",
+          "target": "sap.common.Currencies",
+          "keys": [
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "akshay.commons.Gender": {
+      "kind": "type",
+      "type": "cds.String",
+      "length": 1,
+      "enum": {
+        "male": {
+          "val": "M"
+        },
+        "female": {
+          "val": "F"
+        },
+        "undisclosed": {
+          "val": "U"
+        }
+      }
+    },
+    "akshay.commons.AmountT": {
+      "kind": "type",
+      "@Semantics.amount.currencyCode": "CURRENCY_code",
+      "@sap.unit": "CURRENCY_code",
+      "type": "cds.Decimal",
+      "precision": 10,
+      "scale": 2
+    },
+    "akshay.commons.Amount": {
+      "kind": "aspect",
+      "elements": {
+        "CURRENCY": {
+          "@title": "{i18n>XLBL_CURR}",
+          "@description": "{i18n>CurrencyCode.Description}",
+          "type": "Currency",
+          "target": "sap.common.Currencies",
+          "keys": [
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "GROSS_AMOUNT": {
+          "@title": "{i18n>XLBL_GROSS}",
+          "@Semantics.amount.currencyCode": "CURRENCY_code",
+          "@sap.unit": "CURRENCY_code",
+          "type": "akshay.commons.AmountT",
+          "precision": 10,
+          "scale": 2
+        },
+        "NET_AMOUNT": {
+          "@title": "{i18n>XLBL_NET}",
+          "@Semantics.amount.currencyCode": "CURRENCY_code",
+          "@sap.unit": "CURRENCY_code",
+          "type": "akshay.commons.AmountT",
+          "precision": 10,
+          "scale": 2
+        },
+        "TAX_AMOUNT": {
+          "@title": "{i18n>XLBL_TAX}",
+          "@Semantics.amount.currencyCode": "CURRENCY_code",
+          "@sap.unit": "CURRENCY_code",
+          "type": "akshay.commons.AmountT",
+          "precision": 10,
+          "scale": 2
+        }
+      }
+    },
+    "akshay.commons.Guid": {
+      "kind": "type",
+      "type": "cds.String",
+      "length": 32
+    },
+    "akshay.commons.PhoneNumber": {
+      "kind": "type",
+      "@assert.format": "/^\\+?[1-9]\\d{0,2}[-\\s]?\\d{4,14}$/",
+      "type": "cds.String",
+      "length": 30
+    },
+    "akshay.commons.EmailAddress": {
+      "kind": "type",
+      "type": "cds.String",
+      "length": 255
+    },
+    "akshay.db.master": {
+      "kind": "context"
+    },
+    "akshay.db.master.businesspartner": {
+      "kind": "entity",
+      "elements": {
+        "NODE_KEY": {
+          "@title": "{i18n>XLBL_BPKEY}",
+          "key": true,
+          "type": "akshay.commons.Guid",
+          "length": 32
+        },
+        "BP_ROLE": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "EMAIL_ADDRESS": {
+          "type": "cds.String",
+          "length": 105
+        },
+        "PHONE_NUMBER": {
+          "type": "cds.String",
+          "length": 32
+        },
+        "FAX_NUMBER": {
+          "type": "cds.String",
+          "length": 32
+        },
+        "WEB_ADDRESS": {
+          "type": "cds.String",
+          "length": 44
+        },
+        "ADDRESS_GUID": {
+          "@title": "{i18n>XLBL_ADDRKEY}",
+          "type": "cds.Association",
+          "cardinality": {
+            "max": 1
+          },
+          "target": "akshay.db.master.address",
+          "keys": [
+            {
+              "ref": [
+                "NODE_KEY"
+              ]
+            }
+          ]
+        },
+        "BP_ID": {
+          "@title": "{i18n>XLBL_BPID}",
+          "type": "cds.String",
+          "length": 32
+        },
+        "COMPANY_NAME": {
+          "@title": "{i18n>XLBL_COMPANY}",
+          "type": "cds.String",
+          "length": 250
+        }
+      }
+    },
+    "akshay.db.master.address": {
+      "kind": "entity",
+      "elements": {
+        "NODE_KEY": {
+          "@title": "{i18n>XLBL_ADDRKEY}",
+          "key": true,
+          "type": "akshay.commons.Guid",
+          "length": 32
+        },
+        "CITY": {
+          "type": "cds.String",
+          "length": 44
+        },
+        "POSTAL_CODE": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "STREET": {
+          "type": "cds.String",
+          "length": 44
+        },
+        "BUILDING": {
+          "type": "cds.String",
+          "length": 128
+        },
+        "COUNTRY": {
+          "@title": "{i18n>XLBL_COUNTRY}",
+          "type": "cds.String",
+          "length": 44
+        },
+        "ADDRESS_TYPE": {
+          "type": "cds.String",
+          "length": 44
+        },
+        "VAL_START_DATE": {
+          "type": "cds.Date"
+        },
+        "VAL_END_DATE": {
+          "type": "cds.Date"
+        },
+        "LATITUDE": {
+          "type": "cds.Decimal"
+        },
+        "LONGITUDE": {
+          "type": "cds.Decimal"
+        },
+        "businesspartner": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": 1
+          },
+          "target": "akshay.db.master.businesspartner",
+          "on": [
+            {
+              "ref": [
+                "businesspartner",
+                "ADDRESS_GUID"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "akshay.db.master.product": {
+      "kind": "entity",
+      "elements": {
+        "NODE_KEY": {
+          "@title": "{i18n>XLBL_PRODKEY}",
+          "key": true,
+          "type": "akshay.commons.Guid",
+          "length": 32
+        },
+        "PRODUCT_ID": {
+          "@title": "{i18n>XLBL_PRODID}",
+          "type": "cds.String",
+          "length": 28
+        },
+        "TYPE_CODE": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "CATEGORY": {
+          "@title": "{i18n>XLBL_PRODCAT}",
+          "type": "cds.String",
+          "length": 32
+        },
+        "DESCRIPTION": {
+          "@title": "{i18n>XLBL_PRODDESC}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "SUPPLIER_GUID": {
+          "@title": "{i18n>XLBL_BPKEY}",
+          "type": "cds.Association",
+          "target": "akshay.db.master.businesspartner",
+          "keys": [
+            {
+              "ref": [
+                "NODE_KEY"
+              ]
+            }
+          ]
+        },
+        "TAX_TARIF_CODE": {
+          "type": "cds.Integer"
+        },
+        "MEASURE_UNIT": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "WEIGHT_MEASURE": {
+          "type": "cds.Decimal",
+          "precision": 5,
+          "scale": 2
+        },
+        "WEIGHT_UNIT": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "CURRENCY_CODE": {
+          "type": "cds.String",
+          "length": 4
+        },
+        "PRICE": {
+          "type": "cds.Decimal",
+          "precision": 15,
+          "scale": 2
+        },
+        "WIDTH": {
+          "type": "cds.Decimal",
+          "precision": 15,
+          "scale": 2
+        },
+        "DEPTH": {
+          "type": "cds.Decimal",
+          "precision": 15,
+          "scale": 2
+        },
+        "HEIGHT": {
+          "type": "cds.Decimal",
+          "precision": 15,
+          "scale": 2
+        },
+        "DIM_UNIT": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "texts": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "akshay.db.master.product.texts",
+          "on": [
+            {
+              "ref": [
+                "texts",
+                "NODE_KEY"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "NODE_KEY"
+              ]
+            }
+          ]
+        },
+        "localized": {
+          "type": "cds.Association",
+          "target": "akshay.db.master.product.texts",
+          "on": [
+            {
+              "ref": [
+                "localized",
+                "NODE_KEY"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "NODE_KEY"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "localized",
+                "locale"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$user",
+                "locale"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "akshay.db.master.employees": {
+      "kind": "entity",
+      "includes": [
+        "cuid"
+      ],
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "nameFirst": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "nameMiddle": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "nameLast": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "nameInitials": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "sex": {
+          "type": "akshay.commons.Gender",
+          "length": 1
+        },
+        "language": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "phoneNumber": {
+          "@assert.format": "/^\\+?[1-9]\\d{0,2}[-\\s]?\\d{4,14}$/",
+          "type": "akshay.commons.PhoneNumber",
+          "length": 30
+        },
+        "email": {
+          "type": "akshay.commons.EmailAddress",
+          "length": 255
+        },
+        "loginName": {
+          "type": "cds.String",
+          "length": 32
+        },
+        "currency": {
+          "@title": "{i18n>Currency}",
+          "@description": "{i18n>CurrencyCode.Description}",
+          "type": "Currency",
+          "target": "sap.common.Currencies",
+          "keys": [
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "salaryAmount": {
+          "@Semantics.amount.currencyCode": "CURRENCY_code",
+          "@sap.unit": "CURRENCY_code",
+          "type": "akshay.commons.AmountT",
+          "precision": 10,
+          "scale": 2
+        },
+        "accountNumber": {
+          "type": "cds.String",
+          "length": 16
+        },
+        "bankId": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "bankName": {
+          "type": "cds.String",
+          "length": 64
+        }
+      }
+    },
+    "akshay.db.master.abhishek": {
+      "kind": "entity",
+      "elements": {
+        "khokher": {
+          "key": true,
+          "type": "akshay.commons.Guid",
+          "length": 32
+        },
+        "hobby": {
+          "type": "cds.String",
+          "length": 32
+        },
+        "city": {
+          "type": "cds.String",
+          "length": 40
+        }
+      }
+    },
+    "akshay.db.transaction": {
+      "kind": "context"
+    },
+    "akshay.db.transaction.purchaseorder": {
+      "kind": "entity",
+      "includes": [
+        "akshay.commons.Amount",
+        "cuid"
+      ],
+      "elements": {
+        "CURRENCY": {
+          "@title": "{i18n>XLBL_CURR}",
+          "@description": "{i18n>CurrencyCode.Description}",
+          "type": "Currency",
+          "target": "sap.common.Currencies",
+          "keys": [
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "GROSS_AMOUNT": {
+          "@title": "{i18n>XLBL_GROSS}",
+          "@Semantics.amount.currencyCode": "CURRENCY_code",
+          "@sap.unit": "CURRENCY_code",
+          "type": "akshay.commons.AmountT",
+          "precision": 10,
+          "scale": 2
+        },
+        "NET_AMOUNT": {
+          "@title": "{i18n>XLBL_NET}",
+          "@Semantics.amount.currencyCode": "CURRENCY_code",
+          "@sap.unit": "CURRENCY_code",
+          "type": "akshay.commons.AmountT",
+          "precision": 10,
+          "scale": 2
+        },
+        "TAX_AMOUNT": {
+          "@title": "{i18n>XLBL_TAX}",
+          "@Semantics.amount.currencyCode": "CURRENCY_code",
+          "@sap.unit": "CURRENCY_code",
+          "type": "akshay.commons.AmountT",
+          "precision": 10,
+          "scale": 2
+        },
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "NODE_KEY": {
+          "key": true,
+          "type": "akshay.commons.Guid",
+          "length": 32
+        },
+        "PO_ID": {
+          "@title": "{i18n>XLBL_POID}",
+          "type": "cds.String",
+          "length": 40
+        },
+        "PARTNER_GUID": {
+          "@title": "{i18n>XLBL_BPKEY}",
+          "type": "cds.Association",
+          "cardinality": {
+            "max": 1
+          },
+          "target": "akshay.db.master.businesspartner",
+          "keys": [
+            {
+              "ref": [
+                "NODE_KEY"
+              ]
+            }
+          ]
+        },
+        "LIFECYCLE_STATUS": {
+          "@title": "{i18n>LIFESTATUS}",
+          "type": "cds.String",
+          "length": 1
+        },
+        "OVERALL_STATUS": {
+          "@title": "{i18n>OVERALLSTATUS}",
+          "type": "cds.String",
+          "length": 1
+        },
+        "Items": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "akshay.db.transaction.poitems",
+          "on": [
+            {
+              "ref": [
+                "Items",
+                "PARENT_KEY"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "akshay.db.transaction.poitems": {
+      "kind": "entity",
+      "includes": [
+        "akshay.commons.Amount",
+        "cuid"
+      ],
+      "elements": {
+        "CURRENCY": {
+          "@title": "{i18n>XLBL_CURR}",
+          "@description": "{i18n>CurrencyCode.Description}",
+          "type": "Currency",
+          "target": "sap.common.Currencies",
+          "keys": [
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "GROSS_AMOUNT": {
+          "@title": "{i18n>XLBL_GROSS}",
+          "@Semantics.amount.currencyCode": "CURRENCY_code",
+          "@sap.unit": "CURRENCY_code",
+          "type": "akshay.commons.AmountT",
+          "precision": 10,
+          "scale": 2
+        },
+        "NET_AMOUNT": {
+          "@title": "{i18n>XLBL_NET}",
+          "@Semantics.amount.currencyCode": "CURRENCY_code",
+          "@sap.unit": "CURRENCY_code",
+          "type": "akshay.commons.AmountT",
+          "precision": 10,
+          "scale": 2
+        },
+        "TAX_AMOUNT": {
+          "@title": "{i18n>XLBL_TAX}",
+          "@Semantics.amount.currencyCode": "CURRENCY_code",
+          "@sap.unit": "CURRENCY_code",
+          "type": "akshay.commons.AmountT",
+          "precision": 10,
+          "scale": 2
+        },
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "NODE_KEY": {
+          "key": true,
+          "type": "akshay.commons.Guid",
+          "length": 32
+        },
+        "PARENT_KEY": {
+          "@title": "{i18n>XLBL_POID}",
+          "type": "cds.Association",
+          "cardinality": {
+            "max": 1
+          },
+          "target": "akshay.db.transaction.purchaseorder",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            },
+            {
+              "ref": [
+                "NODE_KEY"
+              ]
+            }
+          ]
+        },
+        "PO_ITEM_POS": {
+          "@title": "{i18n>ITEMPOS}",
+          "type": "cds.Integer"
+        },
+        "PRODUCT_GUID": {
+          "@title": "{i18n>XLBL_PRODKEY}",
+          "type": "cds.Association",
+          "cardinality": {
+            "max": 1
+          },
+          "target": "akshay.db.master.product",
+          "keys": [
+            {
+              "ref": [
+                "NODE_KEY"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "CatalogService": {
+      "@source": "srv/CatalogService.cds",
+      "kind": "service",
+      "@path": "CatalogService",
+      "@requires": "authenticated-user"
+    },
+    "CatalogService.EmployeeSet": {
+      "kind": "entity",
+      "@restrict": [
+        {
+          "grant": [
+            "READ"
+          ],
+          "to": "Display",
+          "where": "bankname = $user.bankName",
+          "_where": "[{\"ref\":[\"bankname\"]},\"=\",{\"ref\":[\"$user\",\"bankName\"]}]"
+        },
+        {
+          "grant": [
+            "WRITE"
+          ],
+          "to": "Edit"
+        }
+      ],
+      "projection": {
+        "from": {
+          "ref": [
+            "akshay.db.master.employees"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "nameFirst": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "nameMiddle": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "nameLast": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "nameInitials": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "sex": {
+          "type": "akshay.commons.Gender",
+          "length": 1
+        },
+        "language": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "phoneNumber": {
+          "@assert.format": "/^\\+?[1-9]\\d{0,2}[-\\s]?\\d{4,14}$/",
+          "type": "akshay.commons.PhoneNumber",
+          "length": 30
+        },
+        "email": {
+          "type": "akshay.commons.EmailAddress",
+          "length": 255
+        },
+        "loginName": {
+          "type": "cds.String",
+          "length": 32
+        },
+        "currency": {
+          "@title": "{i18n>Currency}",
+          "@description": "{i18n>CurrencyCode.Description}",
+          "type": "Currency",
+          "target": "CatalogService.Currencies",
+          "keys": [
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "salaryAmount": {
+          "@Semantics.amount.currencyCode": "CURRENCY_code",
+          "@sap.unit": "CURRENCY_code",
+          "type": "akshay.commons.AmountT",
+          "precision": 10,
+          "scale": 2
+        },
+        "accountNumber": {
+          "type": "cds.String",
+          "length": 16
+        },
+        "bankId": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "bankName": {
+          "type": "cds.String",
+          "length": 64
+        }
+      }
+    },
+    "CatalogService.BusinessPartnerSet": {
+      "kind": "entity",
+      "@cds.odata.valuelist": true,
+      "@UI.Identification": [
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "COMPANY_NAME"
+          }
+        }
+      ],
+      "projection": {
+        "from": {
+          "ref": [
+            "akshay.db.master.businesspartner"
+          ]
+        }
+      },
+      "elements": {
+        "NODE_KEY": {
+          "@title": "{i18n>XLBL_BPKEY}",
+          "key": true,
+          "type": "akshay.commons.Guid",
+          "length": 32
+        },
+        "BP_ROLE": {
+          "type": "cds.String",
+          "length": 2
+        },
+        "EMAIL_ADDRESS": {
+          "type": "cds.String",
+          "length": 105
+        },
+        "PHONE_NUMBER": {
+          "type": "cds.String",
+          "length": 32
+        },
+        "FAX_NUMBER": {
+          "type": "cds.String",
+          "length": 32
+        },
+        "WEB_ADDRESS": {
+          "type": "cds.String",
+          "length": 44
+        },
+        "ADDRESS_GUID": {
+          "@title": "{i18n>XLBL_ADDRKEY}",
+          "type": "cds.Association",
+          "cardinality": {
+            "max": 1
+          },
+          "target": "CatalogService.AddressSet",
+          "keys": [
+            {
+              "ref": [
+                "NODE_KEY"
+              ]
+            }
+          ]
+        },
+        "BP_ID": {
+          "@title": "{i18n>XLBL_BPID}",
+          "type": "cds.String",
+          "length": 32
+        },
+        "COMPANY_NAME": {
+          "@title": "{i18n>XLBL_COMPANY}",
+          "type": "cds.String",
+          "length": 250
+        }
+      }
+    },
+    "CatalogService.AddressSet": {
+      "kind": "entity",
+      "@restrict": [
+        {
+          "grant": [
+            "READ"
+          ],
+          "to": "Display",
+          "where": "COUNTRY = $user.Country",
+          "_where": "[{\"ref\":[\"COUNTRY\"]},\"=\",{\"ref\":[\"$user\",\"Country\"]}]"
+        }
+      ],
+      "projection": {
+        "from": {
+          "ref": [
+            "akshay.db.master.address"
+          ]
+        }
+      },
+      "elements": {
+        "NODE_KEY": {
+          "@title": "{i18n>XLBL_ADDRKEY}",
+          "key": true,
+          "type": "akshay.commons.Guid",
+          "length": 32
+        },
+        "CITY": {
+          "type": "cds.String",
+          "length": 44
+        },
+        "POSTAL_CODE": {
+          "type": "cds.String",
+          "length": 8
+        },
+        "STREET": {
+          "type": "cds.String",
+          "length": 44
+        },
+        "BUILDING": {
+          "type": "cds.String",
+          "length": 128
+        },
+        "COUNTRY": {
+          "@title": "{i18n>XLBL_COUNTRY}",
+          "type": "cds.String",
+          "length": 44
+        },
+        "ADDRESS_TYPE": {
+          "type": "cds.String",
+          "length": 44
+        },
+        "VAL_START_DATE": {
+          "type": "cds.Date"
+        },
+        "VAL_END_DATE": {
+          "type": "cds.Date"
+        },
+        "LATITUDE": {
+          "type": "cds.Decimal"
+        },
+        "LONGITUDE": {
+          "type": "cds.Decimal"
+        },
+        "businesspartner": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": 1
+          },
+          "target": "CatalogService.BusinessPartnerSet",
+          "on": [
+            {
+              "ref": [
+                "businesspartner",
+                "ADDRESS_GUID"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "CatalogService.POs": {
+      "kind": "entity",
+      "@odata.draft.enabled": true,
+      "@Common.DefaultValuesFunction": "getOrderDefault",
+      "@UI.SelectionFields": [
+        {
+          "=": "PO_ID"
+        },
+        {
+          "=": "PARTNER_GUID.COMPANY_NAME"
+        },
+        {
+          "=": "PARTNER_GUID.ADDRESS_GUID.COUNTRY"
+        },
+        {
+          "=": "GROSS_AMOUNT"
+        },
+        {
+          "=": "CURRENCY_code"
+        },
+        {
+          "=": "OVERALL_STATUS"
+        }
+      ],
+      "@UI.LineItem": [
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "PO_ID"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "PARTNER_GUID.COMPANY_NAME"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "PARTNER_GUID.ADDRESS_GUID.COUNTRY"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "GROSS_AMOUNT"
+          }
+        },
+        {
+          "$Type": "UI.DataFieldForAction",
+          "Label": "boost",
+          "Inline": true,
+          "Action": "CatalogService.boost"
+        },
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "CURRENCY_code"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Criticality": {
+            "=": "IconColor"
+          },
+          "Value": {
+            "=": "OverallStatusText"
+          }
+        }
+      ],
+      "@UI.HeaderInfo.TypeName": "Purchase order",
+      "@UI.HeaderInfo.TypeNamePlural": "Purchase orders",
+      "@UI.HeaderInfo.Title.Value": {
+        "=": "PO_ID"
+      },
+      "@UI.HeaderInfo.Description.Value": {
+        "=": "PARTNER_GUID.COMPANY_NAME"
+      },
+      "@UI.HeaderInfo.ImageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/43/HP_logo_2008.svg",
+      "@UI.Facets": [
+        {
+          "$Type": "UI.CollectionFacet",
+          "Label": "General Information",
+          "Facets": [
+            {
+              "$Type": "UI.ReferenceFacet",
+              "Label": "Order Details",
+              "Target": "@UI.Identification"
+            },
+            {
+              "$Type": "UI.ReferenceFacet",
+              "Label": "Configuration Details",
+              "Target": "@UI.FieldGroup#Spiderman"
+            },
+            {
+              "$Type": "UI.ReferenceFacet",
+              "Label": "Status Info",
+              "Target": "@UI.FieldGroup#Superman"
+            }
+          ]
+        },
+        {
+          "$Type": "UI.ReferenceFacet",
+          "Label": "Order Items",
+          "Target": "Items/@UI.LineItem"
+        }
+      ],
+      "@UI.Identification": [
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "PO_ID"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "PARTNER_GUID_NODE_KEY"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "LIFECYCLE_STATUS"
+          }
+        },
+        {
+          "$Type": "UI.DataFieldForAction",
+          "Label": "Akshay Submit",
+          "Action": "CatalogService.setDelivered"
+        }
+      ],
+      "@UI.FieldGroup#Spiderman.Label": "Pricing",
+      "@UI.FieldGroup#Spiderman.Data": [
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "GROSS_AMOUNT"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "NET_AMOUNT"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "TAX_AMOUNT"
+          }
+        }
+      ],
+      "@UI.FieldGroup#Superman.Label": "Status Info",
+      "@UI.FieldGroup#Superman.Data": [
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "CURRENCY_code"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "OVERALL_STATUS"
+          }
+        }
+      ],
+      "projection": {
+        "from": {
+          "ref": [
+            "akshay.db.transaction.purchaseorder"
+          ]
+        },
+        "columns": [
+          "*",
+          {
+            "xpr": [
+              "case",
+              {
+                "ref": [
+                  "OVERALL_STATUS"
+                ]
+              },
+              "when",
+              {
+                "val": "A"
+              },
+              "then",
+              {
+                "val": "Approved"
+              },
+              "when",
+              {
+                "val": "D"
+              },
+              "then",
+              {
+                "val": "Delivered"
+              },
+              "when",
+              {
+                "val": "X"
+              },
+              "then",
+              {
+                "val": "Rejected"
+              },
+              "when",
+              {
+                "val": "N"
+              },
+              "then",
+              {
+                "val": "New"
+              },
+              "else",
+              {
+                "val": "Pending"
+              },
+              "end"
+            ],
+            "as": "OverallStatusText",
+            "cast": {
+              "type": "cds.String",
+              "length": 10
+            }
+          },
+          {
+            "xpr": [
+              "case",
+              {
+                "ref": [
+                  "OVERALL_STATUS"
+                ]
+              },
+              "when",
+              {
+                "val": "A"
+              },
+              "then",
+              {
+                "val": 3
+              },
+              "when",
+              {
+                "val": "D"
+              },
+              "then",
+              {
+                "val": 3
+              },
+              "when",
+              {
+                "val": "X"
+              },
+              "then",
+              {
+                "val": 1
+              },
+              "when",
+              {
+                "val": "N"
+              },
+              "then",
+              {
+                "val": 2
+              },
+              "else",
+              {
+                "val": 2
+              },
+              "end"
+            ],
+            "as": "IconColor",
+            "cast": {
+              "type": "cds.Integer"
+            }
+          }
+        ]
+      },
+      "elements": {
+        "CURRENCY": {
+          "@title": "{i18n>XLBL_CURR}",
+          "@description": "{i18n>CurrencyCode.Description}",
+          "type": "Currency",
+          "target": "CatalogService.Currencies",
+          "keys": [
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "GROSS_AMOUNT": {
+          "@title": "{i18n>XLBL_GROSS}",
+          "@Semantics.amount.currencyCode": "CURRENCY_code",
+          "@sap.unit": "CURRENCY_code",
+          "type": "akshay.commons.AmountT",
+          "precision": 10,
+          "scale": 2
+        },
+        "NET_AMOUNT": {
+          "@title": "{i18n>XLBL_NET}",
+          "@Semantics.amount.currencyCode": "CURRENCY_code",
+          "@sap.unit": "CURRENCY_code",
+          "type": "akshay.commons.AmountT",
+          "precision": 10,
+          "scale": 2
+        },
+        "TAX_AMOUNT": {
+          "@title": "{i18n>XLBL_TAX}",
+          "@Semantics.amount.currencyCode": "CURRENCY_code",
+          "@sap.unit": "CURRENCY_code",
+          "type": "akshay.commons.AmountT",
+          "precision": 10,
+          "scale": 2
+        },
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "NODE_KEY": {
+          "key": true,
+          "type": "akshay.commons.Guid",
+          "length": 32
+        },
+        "PO_ID": {
+          "@title": "{i18n>XLBL_POID}",
+          "type": "cds.String",
+          "length": 40
+        },
+        "PARTNER_GUID": {
+          "@Common.Text": {
+            "=": "PARTNER_GUID.COMPANY_NAME"
+          },
+          "@ValueList.entity": {
+            "=": "service.BusinessPartnerSet"
+          },
+          "@title": "{i18n>XLBL_BPKEY}",
+          "type": "cds.Association",
+          "cardinality": {
+            "max": 1
+          },
+          "target": "CatalogService.BusinessPartnerSet",
+          "keys": [
+            {
+              "ref": [
+                "NODE_KEY"
+              ]
+            }
+          ]
+        },
+        "LIFECYCLE_STATUS": {
+          "@title": "{i18n>LIFESTATUS}",
+          "type": "cds.String",
+          "length": 1
+        },
+        "OVERALL_STATUS": {
+          "@Common.Text": {
+            "=": "OverallStatusText"
+          },
+          "@title": "{i18n>OVERALLSTATUS}",
+          "type": "cds.String",
+          "length": 1
+        },
+        "Items": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "CatalogService.POItems",
+          "on": [
+            {
+              "ref": [
+                "Items",
+                "PARENT_KEY"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self"
+              ]
+            }
+          ]
+        },
+        "OverallStatusText": {
+          "@Core.Computed": true,
+          "type": "cds.String",
+          "length": 10,
+          "$calc": {
+            "xpr": [
+              "case",
+              {
+                "ref": [
+                  "OVERALL_STATUS"
+                ]
+              },
+              "when",
+              {
+                "val": "A"
+              },
+              "then",
+              {
+                "val": "Approved"
+              },
+              "when",
+              {
+                "val": "D"
+              },
+              "then",
+              {
+                "val": "Delivered"
+              },
+              "when",
+              {
+                "val": "X"
+              },
+              "then",
+              {
+                "val": "Rejected"
+              },
+              "when",
+              {
+                "val": "N"
+              },
+              "then",
+              {
+                "val": "New"
+              },
+              "else",
+              {
+                "val": "Pending"
+              },
+              "end"
+            ]
+          }
+        },
+        "IconColor": {
+          "@Core.Computed": true,
+          "type": "cds.Integer",
+          "$calc": {
+            "xpr": [
+              "case",
+              {
+                "ref": [
+                  "OVERALL_STATUS"
+                ]
+              },
+              "when",
+              {
+                "val": "A"
+              },
+              "then",
+              {
+                "val": 3
+              },
+              "when",
+              {
+                "val": "D"
+              },
+              "then",
+              {
+                "val": 3
+              },
+              "when",
+              {
+                "val": "X"
+              },
+              "then",
+              {
+                "val": 1
+              },
+              "when",
+              {
+                "val": "N"
+              },
+              "then",
+              {
+                "val": 2
+              },
+              "else",
+              {
+                "val": 2
+              },
+              "end"
+            ]
+          }
+        }
+      },
+      "actions": {
+        "boost": {
+          "kind": "action",
+          "returns": {
+            "type": "CatalogService.POs"
+          }
+        },
+        "setDelivered": {
+          "kind": "action",
+          "returns": {
+            "type": "CatalogService.POs"
+          }
+        }
+      }
+    },
+    "CatalogService.POItems": {
+      "kind": "entity",
+      "@UI.LineItem": [
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "PO_ITEM_POS"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "PRODUCT_GUID_NODE_KEY"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "GROSS_AMOUNT"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "CURRENCY_code"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "TAX_AMOUNT"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "NET_AMOUNT"
+          }
+        }
+      ],
+      "@UI.HeaderInfo.TypeName": "Order Item",
+      "@UI.HeaderInfo.TypeNamePlural": "Order Items",
+      "@UI.HeaderInfo.Title.Value": {
+        "=": "PO_ITEM_POS"
+      },
+      "@UI.HeaderInfo.Description.Value": {
+        "=": "PRODUCT_GUID.ProductName"
+      },
+      "@UI.Facets": [
+        {
+          "$Type": "UI.ReferenceFacet",
+          "Label": "Item Details",
+          "Target": "@UI.Identification"
+        },
+        {
+          "$Type": "UI.ReferenceFacet",
+          "Label": "Product Details",
+          "Target": "@UI.FieldGroup#ProdInfo"
+        }
+      ],
+      "@UI.Identification": [
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "PO_ITEM_POS"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "PRODUCT_GUID_NODE_KEY"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "GROSS_AMOUNT"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "NET_AMOUNT"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "TAX_AMOUNT"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "CURRENCY_code"
+          }
+        }
+      ],
+      "@UI.FieldGroup#ProdInfo.Label": "Product Info",
+      "@UI.FieldGroup#ProdInfo.Data": [
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "PRODUCT_GUID.ProductId"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "PRODUCT_GUID.ProductName"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "PRODUCT_GUID.Category"
+          }
+        },
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "PRODUCT_GUID.SupplierName"
+          }
+        }
+      ],
+      "projection": {
+        "from": {
+          "ref": [
+            "akshay.db.transaction.poitems"
+          ]
+        }
+      },
+      "elements": {
+        "CURRENCY": {
+          "@title": "{i18n>XLBL_CURR}",
+          "@description": "{i18n>CurrencyCode.Description}",
+          "type": "Currency",
+          "target": "CatalogService.Currencies",
+          "keys": [
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "GROSS_AMOUNT": {
+          "@title": "{i18n>XLBL_GROSS}",
+          "@Semantics.amount.currencyCode": "CURRENCY_code",
+          "@sap.unit": "CURRENCY_code",
+          "type": "akshay.commons.AmountT",
+          "precision": 10,
+          "scale": 2
+        },
+        "NET_AMOUNT": {
+          "@title": "{i18n>XLBL_NET}",
+          "@Semantics.amount.currencyCode": "CURRENCY_code",
+          "@sap.unit": "CURRENCY_code",
+          "type": "akshay.commons.AmountT",
+          "precision": 10,
+          "scale": 2
+        },
+        "TAX_AMOUNT": {
+          "@title": "{i18n>XLBL_TAX}",
+          "@Semantics.amount.currencyCode": "CURRENCY_code",
+          "@sap.unit": "CURRENCY_code",
+          "type": "akshay.commons.AmountT",
+          "precision": 10,
+          "scale": 2
+        },
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "NODE_KEY": {
+          "key": true,
+          "type": "akshay.commons.Guid",
+          "length": 32
+        },
+        "PARENT_KEY": {
+          "@title": "{i18n>XLBL_POID}",
+          "type": "cds.Association",
+          "cardinality": {
+            "max": 1
+          },
+          "target": "CatalogService.POs",
+          "keys": [
+            {
+              "ref": [
+                "ID"
+              ]
+            },
+            {
+              "ref": [
+                "NODE_KEY"
+              ]
+            }
+          ]
+        },
+        "PO_ITEM_POS": {
+          "@title": "{i18n>ITEMPOS}",
+          "type": "cds.Integer"
+        },
+        "PRODUCT_GUID": {
+          "@Common.Text": {
+            "=": "PRODUCT_GUID.ProductName"
+          },
+          "@ValueList.entity": {
+            "=": "service.ProductSet"
+          },
+          "@title": "{i18n>XLBL_PRODKEY}",
+          "type": "cds.Association",
+          "cardinality": {
+            "max": 1
+          },
+          "target": "CatalogService.ProductSet",
+          "keys": [
+            {
+              "ref": [
+                "ProductId"
+              ],
+              "as": "NODE_KEY"
+            }
+          ]
+        }
+      }
+    },
+    "CatalogService.ProductSet": {
+      "kind": "entity",
+      "@cds.odata.valuelist": true,
+      "@UI.Identification": [
+        {
+          "$Type": "UI.DataField",
+          "Value": {
+            "=": "ProductName"
+          }
+        }
+      ],
+      "projection": {
+        "from": {
+          "ref": [
+            "akshay.myviews.CDSViews.ProductView"
+          ]
+        }
+      },
+      "elements": {
+        "ProductId": {
+          "@title": "{i18n>XLBL_PRODKEY}",
+          "key": true,
+          "type": "akshay.commons.Guid",
+          "length": 32
+        },
+        "ProductName": {
+          "@title": "{i18n>XLBL_PRODDESC}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "Category": {
+          "@title": "{i18n>XLBL_PRODCAT}",
+          "type": "cds.String",
+          "length": 32
+        },
+        "SupplierId": {
+          "@title": "{i18n>XLBL_BPID}",
+          "type": "cds.String",
+          "length": 32
+        },
+        "SupplierName": {
+          "@title": "{i18n>XLBL_COMPANY}",
+          "type": "cds.String",
+          "length": 250
+        },
+        "Country": {
+          "@title": "{i18n>XLBL_COUNTRY}",
+          "type": "cds.String",
+          "length": 44
+        },
+        "To_Items": {
+          "type": "cds.Association",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "CatalogService.ItemView",
+          "on": [
+            {
+              "ref": [
+                "To_Items",
+                "ProductKey"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$self",
+                "ProductId"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "CatalogService.getMostExpensiveOrder": {
+      "kind": "function",
+      "returns": {
+        "type": "CatalogService.POs"
+      }
+    },
+    "CatalogService.getOrderDefault": {
+      "kind": "function",
+      "returns": {
+        "type": "CatalogService.POs"
+      }
+    },
+    "MyService": {
+      "@source": "srv/myservice.cds",
+      "kind": "service"
+    },
+    "MyService.akshaytrainings": {
+      "kind": "function",
+      "params": {
+        "input": {
+          "type": "cds.String",
+          "length": 80
+        }
+      },
+      "returns": {
+        "type": "cds.String"
+      }
+    },
+    "MyService.EmployeeSrv": {
+      "kind": "entity",
+      "projection": {
+        "from": {
+          "ref": [
+            "akshay.db.master.employees"
+          ]
+        }
+      },
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "nameFirst": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "nameMiddle": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "nameLast": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "nameInitials": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "sex": {
+          "type": "akshay.commons.Gender",
+          "length": 1
+        },
+        "language": {
+          "type": "cds.String",
+          "length": 1
+        },
+        "phoneNumber": {
+          "@assert.format": "/^\\+?[1-9]\\d{0,2}[-\\s]?\\d{4,14}$/",
+          "type": "akshay.commons.PhoneNumber",
+          "length": 30
+        },
+        "email": {
+          "type": "akshay.commons.EmailAddress",
+          "length": 255
+        },
+        "loginName": {
+          "type": "cds.String",
+          "length": 32
+        },
+        "currency": {
+          "@title": "{i18n>Currency}",
+          "@description": "{i18n>CurrencyCode.Description}",
+          "type": "Currency",
+          "target": "MyService.Currencies",
+          "keys": [
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "salaryAmount": {
+          "@Semantics.amount.currencyCode": "CURRENCY_code",
+          "@sap.unit": "CURRENCY_code",
+          "type": "akshay.commons.AmountT",
+          "precision": 10,
+          "scale": 2
+        },
+        "accountNumber": {
+          "type": "cds.String",
+          "length": 16
+        },
+        "bankId": {
+          "type": "cds.String",
+          "length": 40
+        },
+        "bankName": {
+          "type": "cds.String",
+          "length": 64
+        }
+      }
+    },
+    "cds.outbox.Messages": {
+      "kind": "entity",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        },
+        "timestamp": {
+          "type": "cds.Timestamp"
+        },
+        "target": {
+          "type": "cds.String"
+        },
+        "msg": {
+          "type": "cds.LargeString"
+        },
+        "attempts": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 0
+          }
+        },
+        "partition": {
+          "type": "cds.Integer",
+          "default": {
+            "val": 0
+          }
+        },
+        "lastError": {
+          "type": "cds.LargeString"
+        },
+        "lastAttemptTimestamp": {
+          "type": "cds.Timestamp"
+        },
+        "status": {
+          "type": "cds.String",
+          "length": 23
+        },
+        "task": {
+          "type": "cds.String",
+          "length": 255
+        },
+        "appid": {
+          "type": "cds.String",
+          "length": 255
+        }
+      }
+    },
+    "Language": {
+      "kind": "type",
+      "@title": "{i18n>Language}",
+      "@description": "{i18n>LanguageCode.Description}",
+      "type": "cds.Association",
+      "target": "sap.common.Languages",
+      "keys": [
+        {
+          "ref": [
+            "code"
+          ]
+        }
+      ]
+    },
+    "Currency": {
+      "kind": "type",
+      "@title": "{i18n>Currency}",
+      "@description": "{i18n>CurrencyCode.Description}",
+      "type": "cds.Association",
+      "target": "sap.common.Currencies",
+      "keys": [
+        {
+          "ref": [
+            "code"
+          ]
+        }
+      ]
+    },
+    "Country": {
+      "kind": "type",
+      "@title": "{i18n>Country}",
+      "@description": "{i18n>CountryCode.Description}",
+      "type": "cds.Association",
+      "target": "sap.common.Countries",
+      "keys": [
+        {
+          "ref": [
+            "code"
+          ]
+        }
+      ]
+    },
+    "Timezone": {
+      "kind": "type",
+      "type": "cds.Association",
+      "target": "sap.common.Timezones",
+      "keys": [
+        {
+          "ref": [
+            "code"
+          ]
+        }
+      ]
+    },
+    "sap.common": {
+      "kind": "context"
+    },
+    "sap.common.Locale": {
+      "kind": "type",
+      "@title": "{i18n>LanguageCode}",
+      "type": "cds.String",
+      "length": 14
+    },
+    "sap.common.Languages": {
+      "kind": "entity",
+      "@cds.autoexpose": true,
+      "@cds.persistence.skip": "if-unused",
+      "@UI.Identification": [
+        {
+          "Value": {
+            "=": "name"
+          }
+        }
+      ],
+      "@cds.odata.valuelist": true,
+      "includes": [
+        "sap.common.CodeList"
+      ],
+      "elements": {
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@Common.Text": {
+            "=": "name"
+          },
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        },
+        "texts": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "sap.common.Languages.texts",
+          "on": [
+            {
+              "ref": [
+                "texts",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "localized": {
+          "type": "cds.Association",
+          "target": "sap.common.Languages.texts",
+          "on": [
+            {
+              "ref": [
+                "localized",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "localized",
+                "locale"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$user",
+                "locale"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sap.common.Countries": {
+      "kind": "entity",
+      "@cds.autoexpose": true,
+      "@cds.persistence.skip": "if-unused",
+      "@UI.Identification": [
+        {
+          "Value": {
+            "=": "name"
+          }
+        }
+      ],
+      "@cds.odata.valuelist": true,
+      "includes": [
+        "sap.common.CodeList"
+      ],
+      "elements": {
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@title": "{i18n>CountryCode}",
+          "@Common.Text": {
+            "=": "name"
+          },
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        },
+        "texts": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "sap.common.Countries.texts",
+          "on": [
+            {
+              "ref": [
+                "texts",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "localized": {
+          "type": "cds.Association",
+          "target": "sap.common.Countries.texts",
+          "on": [
+            {
+              "ref": [
+                "localized",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "localized",
+                "locale"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$user",
+                "locale"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sap.common.Currencies": {
+      "kind": "entity",
+      "@cds.autoexpose": true,
+      "@cds.persistence.skip": "if-unused",
+      "@UI.Identification": [
+        {
+          "Value": {
+            "=": "name"
+          }
+        }
+      ],
+      "@cds.odata.valuelist": true,
+      "includes": [
+        "sap.common.CodeList"
+      ],
+      "elements": {
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@title": "{i18n>CurrencyCode}",
+          "@Common.Text": {
+            "=": "name"
+          },
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        },
+        "symbol": {
+          "@title": "{i18n>CurrencySymbol}",
+          "type": "cds.String",
+          "length": 5
+        },
+        "minorUnit": {
+          "@title": "{i18n>CurrencyMinorUnit}",
+          "type": "cds.Int16"
+        },
+        "texts": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "sap.common.Currencies.texts",
+          "on": [
+            {
+              "ref": [
+                "texts",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "localized": {
+          "type": "cds.Association",
+          "target": "sap.common.Currencies.texts",
+          "on": [
+            {
+              "ref": [
+                "localized",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "localized",
+                "locale"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$user",
+                "locale"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sap.common.Timezones": {
+      "kind": "entity",
+      "@cds.autoexpose": true,
+      "@cds.persistence.skip": "if-unused",
+      "@UI.Identification": [
+        {
+          "Value": {
+            "=": "name"
+          }
+        }
+      ],
+      "@cds.odata.valuelist": true,
+      "includes": [
+        "sap.common.CodeList"
+      ],
+      "elements": {
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@title": "{i18n>TimeZoneCode}",
+          "key": true,
+          "type": "cds.String",
+          "length": 100
+        },
+        "texts": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "sap.common.Timezones.texts",
+          "on": [
+            {
+              "ref": [
+                "texts",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "localized": {
+          "type": "cds.Association",
+          "target": "sap.common.Timezones.texts",
+          "on": [
+            {
+              "ref": [
+                "localized",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "localized",
+                "locale"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$user",
+                "locale"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sap.common.CodeList": {
+      "kind": "aspect",
+      "@cds.autoexpose": true,
+      "@cds.persistence.skip": "if-unused",
+      "@UI.Identification": [
+        {
+          "Value": {
+            "=": "name"
+          }
+        }
+      ],
+      "@cds.odata.valuelist": true,
+      "elements": {
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 1000
+        }
+      }
+    },
+    "sap.common.TextsAspect": {
+      "kind": "aspect",
+      "elements": {
+        "locale": {
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        }
+      }
+    },
+    "sap.common.FlowHistory": {
+      "kind": "aspect",
+      "@cds.persistence.skip": "if-unused",
+      "elements": {
+        "transitions_": {
+          "@odata.draft.enabled": false,
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "targetAspect": {
+            "elements": {
+              "timestamp": {
+                "@cds.on.insert": {
+                  "=": "$now"
+                },
+                "@UI.HiddenFilter": true,
+                "@UI.ExcludeFromNavigationContext": true,
+                "@Core.Immutable": true,
+                "@title": "{i18n>CreatedAt}",
+                "@readonly": true,
+                "key": true,
+                "type": {
+                  "ref": [
+                    "managed",
+                    "createdAt"
+                  ]
+                }
+              },
+              "user": {
+                "@cds.on.insert": {
+                  "=": "$user"
+                },
+                "@UI.HiddenFilter": true,
+                "@UI.ExcludeFromNavigationContext": true,
+                "@Core.Immutable": true,
+                "@title": "{i18n>CreatedBy}",
+                "@readonly": true,
+                "@description": "{i18n>UserID.Description}",
+                "type": {
+                  "ref": [
+                    "managed",
+                    "createdBy"
+                  ]
+                },
+                "length": 255
+              },
+              "status": {
+                "type": "cds.String"
+              },
+              "comment": {
+                "type": "cds.String"
+              }
+            }
+          }
+        }
+      }
+    },
+    "cuid": {
+      "kind": "aspect",
+      "elements": {
+        "ID": {
+          "key": true,
+          "type": "cds.UUID"
+        }
+      }
+    },
+    "managed": {
+      "kind": "aspect",
+      "elements": {
+        "createdAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "createdBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@Core.Immutable": true,
+          "@title": "{i18n>CreatedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        },
+        "modifiedAt": {
+          "@cds.on.insert": {
+            "=": "$now"
+          },
+          "@cds.on.update": {
+            "=": "$now"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedAt}",
+          "@readonly": true,
+          "type": "cds.Timestamp"
+        },
+        "modifiedBy": {
+          "@cds.on.insert": {
+            "=": "$user"
+          },
+          "@cds.on.update": {
+            "=": "$user"
+          },
+          "@UI.HiddenFilter": true,
+          "@UI.ExcludeFromNavigationContext": true,
+          "@title": "{i18n>ChangedBy}",
+          "@readonly": true,
+          "@description": "{i18n>UserID.Description}",
+          "type": "User",
+          "length": 255
+        }
+      }
+    },
+    "temporal": {
+      "kind": "aspect",
+      "elements": {
+        "validFrom": {
+          "@cds.valid.from": true,
+          "type": "cds.Timestamp"
+        },
+        "validTo": {
+          "@cds.valid.to": true,
+          "type": "cds.Timestamp"
+        }
+      }
+    },
+    "User": {
+      "kind": "type",
+      "@title": "{i18n>UserID}",
+      "@description": "{i18n>UserID.Description}",
+      "type": "cds.String",
+      "length": 255
+    },
+    "akshay.db.master.product.texts": {
+      "kind": "entity",
+      "@odata.draft.enabled": false,
+      "includes": [
+        "sap.common.TextsAspect"
+      ],
+      "elements": {
+        "locale": {
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        },
+        "NODE_KEY": {
+          "@odata.containment.ignore": true,
+          "@title": "{i18n>XLBL_PRODKEY}",
+          "key": true,
+          "type": "akshay.commons.Guid",
+          "length": 32
+        },
+        "DESCRIPTION": {
+          "@title": "{i18n>XLBL_PRODDESC}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 255
+        }
+      }
+    },
+    "sap.common.Currencies.texts": {
+      "kind": "entity",
+      "@odata.draft.enabled": false,
+      "includes": [
+        "sap.common.TextsAspect"
+      ],
+      "elements": {
+        "locale": {
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        },
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@odata.containment.ignore": true,
+          "@title": "{i18n>CurrencyCode}",
+          "@Common.Text": {
+            "=": "name"
+          },
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        }
+      }
+    },
+    "CatalogService.Currencies": {
+      "kind": "entity",
+      "@cds.autoexposed": true,
+      "@cds.autoexpose": true,
+      "@cds.persistence.skip": "if-unused",
+      "@UI.Identification": [
+        {
+          "Value": {
+            "=": "name"
+          }
+        }
+      ],
+      "@cds.odata.valuelist": true,
+      "projection": {
+        "from": {
+          "ref": [
+            "sap.common.Currencies"
+          ]
+        }
+      },
+      "elements": {
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@title": "{i18n>CurrencyCode}",
+          "@Common.Text": {
+            "=": "name"
+          },
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        },
+        "symbol": {
+          "@title": "{i18n>CurrencySymbol}",
+          "type": "cds.String",
+          "length": 5
+        },
+        "minorUnit": {
+          "@title": "{i18n>CurrencyMinorUnit}",
+          "type": "cds.Int16"
+        },
+        "texts": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "CatalogService.Currencies.texts",
+          "on": [
+            {
+              "ref": [
+                "texts",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "localized": {
+          "type": "cds.Association",
+          "target": "CatalogService.Currencies.texts",
+          "on": [
+            {
+              "ref": [
+                "localized",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "localized",
+                "locale"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$user",
+                "locale"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "CatalogService.ItemView": {
+      "kind": "entity",
+      "@cds.autoexposed": true,
+      "projection": {
+        "from": {
+          "ref": [
+            "akshay.myviews.CDSViews.ItemView"
+          ]
+        }
+      },
+      "elements": {
+        "SupplierId": {
+          "@title": "{i18n>XLBL_BPKEY}",
+          "key": true,
+          "type": "akshay.commons.Guid",
+          "length": 32
+        },
+        "ProductKey": {
+          "@title": "{i18n>XLBL_PRODKEY}",
+          "key": true,
+          "type": "akshay.commons.Guid",
+          "length": 32
+        },
+        "GrossAmount": {
+          "@title": "{i18n>XLBL_GROSS}",
+          "@Semantics.amount.currencyCode": "CURRENCY_code",
+          "@sap.unit": "CURRENCY_code",
+          "type": "akshay.commons.AmountT",
+          "precision": 10,
+          "scale": 2
+        },
+        "NetAmount": {
+          "@title": "{i18n>XLBL_NET}",
+          "@Semantics.amount.currencyCode": "CURRENCY_code",
+          "@sap.unit": "CURRENCY_code",
+          "type": "akshay.commons.AmountT",
+          "precision": 10,
+          "scale": 2
+        },
+        "TaxAmount": {
+          "@title": "{i18n>XLBL_TAX}",
+          "@Semantics.amount.currencyCode": "CURRENCY_code",
+          "@sap.unit": "CURRENCY_code",
+          "type": "akshay.commons.AmountT",
+          "precision": 10,
+          "scale": 2
+        },
+        "CurrencyCode": {
+          "@title": "{i18n>XLBL_CURR}",
+          "@description": "{i18n>CurrencyCode.Description}",
+          "type": "Currency",
+          "target": "CatalogService.Currencies",
+          "keys": [
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "Status": {
+          "@title": "{i18n>OVERALLSTATUS}",
+          "type": "cds.String",
+          "length": 1
+        }
+      }
+    },
+    "MyService.Currencies": {
+      "kind": "entity",
+      "@cds.autoexposed": true,
+      "@cds.autoexpose": true,
+      "@cds.persistence.skip": "if-unused",
+      "@UI.Identification": [
+        {
+          "Value": {
+            "=": "name"
+          }
+        }
+      ],
+      "@cds.odata.valuelist": true,
+      "projection": {
+        "from": {
+          "ref": [
+            "sap.common.Currencies"
+          ]
+        }
+      },
+      "elements": {
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": true,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@title": "{i18n>CurrencyCode}",
+          "@Common.Text": {
+            "=": "name"
+          },
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        },
+        "symbol": {
+          "@title": "{i18n>CurrencySymbol}",
+          "type": "cds.String",
+          "length": 5
+        },
+        "minorUnit": {
+          "@title": "{i18n>CurrencyMinorUnit}",
+          "type": "cds.Int16"
+        },
+        "texts": {
+          "type": "cds.Composition",
+          "cardinality": {
+            "max": "*"
+          },
+          "target": "MyService.Currencies.texts",
+          "on": [
+            {
+              "ref": [
+                "texts",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            }
+          ]
+        },
+        "localized": {
+          "type": "cds.Association",
+          "target": "MyService.Currencies.texts",
+          "on": [
+            {
+              "ref": [
+                "localized",
+                "code"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "code"
+              ]
+            },
+            "and",
+            {
+              "ref": [
+                "localized",
+                "locale"
+              ]
+            },
+            "=",
+            {
+              "ref": [
+                "$user",
+                "locale"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "sap.common.Languages.texts": {
+      "kind": "entity",
+      "@odata.draft.enabled": false,
+      "includes": [
+        "sap.common.TextsAspect"
+      ],
+      "elements": {
+        "locale": {
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        },
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@odata.containment.ignore": true,
+          "@Common.Text": {
+            "=": "name"
+          },
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        }
+      }
+    },
+    "sap.common.Countries.texts": {
+      "kind": "entity",
+      "@odata.draft.enabled": false,
+      "includes": [
+        "sap.common.TextsAspect"
+      ],
+      "elements": {
+        "locale": {
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        },
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@odata.containment.ignore": true,
+          "@title": "{i18n>CountryCode}",
+          "@Common.Text": {
+            "=": "name"
+          },
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        }
+      }
+    },
+    "sap.common.Timezones.texts": {
+      "kind": "entity",
+      "@odata.draft.enabled": false,
+      "includes": [
+        "sap.common.TextsAspect"
+      ],
+      "elements": {
+        "locale": {
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        },
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@odata.containment.ignore": true,
+          "@title": "{i18n>TimeZoneCode}",
+          "key": true,
+          "type": "cds.String",
+          "length": 100
+        }
+      }
+    },
+    "CatalogService.Currencies.texts": {
+      "kind": "entity",
+      "@cds.autoexposed": true,
+      "@odata.draft.enabled": false,
+      "projection": {
+        "from": {
+          "ref": [
+            "sap.common.Currencies.texts"
+          ]
+        }
+      },
+      "elements": {
+        "locale": {
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        },
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@odata.containment.ignore": true,
+          "@title": "{i18n>CurrencyCode}",
+          "@Common.Text": {
+            "=": "name"
+          },
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        }
+      }
+    },
+    "MyService.Currencies.texts": {
+      "kind": "entity",
+      "@cds.autoexposed": true,
+      "@odata.draft.enabled": false,
+      "projection": {
+        "from": {
+          "ref": [
+            "sap.common.Currencies.texts"
+          ]
+        }
+      },
+      "elements": {
+        "locale": {
+          "@title": "{i18n>LanguageCode}",
+          "key": true,
+          "type": "sap.common.Locale",
+          "length": 14
+        },
+        "name": {
+          "@title": "{i18n>Name}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 255
+        },
+        "descr": {
+          "@title": "{i18n>Description}",
+          "localized": null,
+          "type": "cds.String",
+          "length": 1000
+        },
+        "code": {
+          "@odata.containment.ignore": true,
+          "@title": "{i18n>CurrencyCode}",
+          "@Common.Text": {
+            "=": "name"
+          },
+          "key": true,
+          "type": "cds.String",
+          "length": 3
+        }
+      }
+    }
+  },
+  "meta": {
+    "creator": "CDS Compiler v6.7.2",
+    "flavor": "inferred"
+  },
+  "$version": "2.0"
+}

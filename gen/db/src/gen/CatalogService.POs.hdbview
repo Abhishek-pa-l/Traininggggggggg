@@ -1,0 +1,14 @@
+VIEW CatalogService_POs AS SELECT
+  purchaseorder_0.CURRENCY_code,
+  purchaseorder_0.GROSS_AMOUNT,
+  purchaseorder_0.NET_AMOUNT,
+  purchaseorder_0.TAX_AMOUNT,
+  purchaseorder_0.ID,
+  purchaseorder_0.NODE_KEY,
+  purchaseorder_0.PO_ID,
+  purchaseorder_0.PARTNER_GUID_NODE_KEY,
+  purchaseorder_0.LIFECYCLE_STATUS,
+  purchaseorder_0.OVERALL_STATUS,
+  CASE purchaseorder_0.OVERALL_STATUS WHEN 'A' THEN 'Approved' WHEN 'D' THEN 'Delivered' WHEN 'X' THEN 'Rejected' WHEN 'N' THEN 'New' ELSE 'Pending' END AS OverallStatusText,
+  CASE purchaseorder_0.OVERALL_STATUS WHEN 'A' THEN 3 WHEN 'D' THEN 3 WHEN 'X' THEN 1 WHEN 'N' THEN 2 ELSE 2 END AS IconColor
+FROM akshay_db_transaction_purchaseorder AS purchaseorder_0

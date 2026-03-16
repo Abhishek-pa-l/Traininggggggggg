@@ -1,0 +1,9 @@
+VIEW akshay_myviews_CDSViews_ItemView AS SELECT
+  PARENT_KEY_1.PARTNER_GUID_NODE_KEY AS SupplierId,
+  poitems_0.PRODUCT_GUID_NODE_KEY AS ProductKey,
+  poitems_0.GROSS_AMOUNT AS GrossAmount,
+  poitems_0.NET_AMOUNT AS NetAmount,
+  poitems_0.TAX_AMOUNT AS TaxAmount,
+  poitems_0.CURRENCY_code AS CurrencyCode_code,
+  PARENT_KEY_1.OVERALL_STATUS AS Status
+FROM (akshay_db_transaction_poitems AS poitems_0 LEFT JOIN akshay_db_transaction_purchaseorder AS PARENT_KEY_1 ON (poitems_0.PARENT_KEY_ID = PARENT_KEY_1.ID) AND (poitems_0.PARENT_KEY_NODE_KEY = PARENT_KEY_1.NODE_KEY))

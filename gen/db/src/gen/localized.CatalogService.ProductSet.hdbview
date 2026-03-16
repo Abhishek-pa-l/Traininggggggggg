@@ -1,0 +1,8 @@
+VIEW localized_CatalogService_ProductSet AS SELECT
+  ProductView_0.ProductId,
+  ProductView_0.ProductName,
+  ProductView_0.Category,
+  ProductView_0.SupplierId,
+  ProductView_0.SupplierName,
+  ProductView_0.Country
+FROM localized_akshay_myviews_CDSViews_ProductView AS ProductView_0

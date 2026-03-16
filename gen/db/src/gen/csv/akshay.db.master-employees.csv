@@ -1,0 +1,3 @@
+ID,nameFirst,nameMiddle,nameLast,nameInitials,sex,language,phoneNumber,email,loginName,currency_code,salaryAmount,accountNumber,bankId,bankName
+e1111111111111111111111111111111,Akshay,,Pal,AP,M,E,9999999999,akshay@gmail.com,apal,INR,50000.00,1234567890123456,HDFC001,HDFC Bank
+e2222222222222222222222222222222,Rohan,,Sharma,RS,M,E,8888888888,rohan@gmail.com,rsharma,INR,60000.00,9876543210123456,ICICI01,ICICI Bank

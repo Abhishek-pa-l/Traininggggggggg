@@ -1,0 +1,1003 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+    <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+    <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/UI.xml">
+    <edmx:Include Alias="UI" Namespace="com.sap.vocabularies.UI.v1"/>
+  </edmx:Reference>
+  <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Validation.V1.xml">
+    <edmx:Include Alias="Validation" Namespace="Org.OData.Validation.V1"/>
+  </edmx:Reference>
+  <edmx:DataServices>
+    <Schema Namespace="CatalogService" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+      <Annotation Term="Core.Links">
+        <Collection>
+          <Record>
+            <PropertyValue Property="rel" String="author"/>
+            <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+          </Record>
+        </Collection>
+      </Annotation>
+      <EntityContainer Name="EntityContainer">
+        <EntitySet Name="EmployeeSet" EntityType="CatalogService.EmployeeSet">
+          <NavigationPropertyBinding Path="currency" Target="Currencies"/>
+        </EntitySet>
+        <EntitySet Name="BusinessPartnerSet" EntityType="CatalogService.BusinessPartnerSet">
+          <NavigationPropertyBinding Path="ADDRESS_GUID" Target="AddressSet"/>
+        </EntitySet>
+        <EntitySet Name="AddressSet" EntityType="CatalogService.AddressSet">
+          <NavigationPropertyBinding Path="businesspartner" Target="BusinessPartnerSet"/>
+        </EntitySet>
+        <EntitySet Name="POs" EntityType="CatalogService.POs">
+          <NavigationPropertyBinding Path="CURRENCY" Target="Currencies"/>
+          <NavigationPropertyBinding Path="PARTNER_GUID" Target="BusinessPartnerSet"/>
+          <NavigationPropertyBinding Path="Items" Target="POItems"/>
+          <NavigationPropertyBinding Path="SiblingEntity" Target="POs"/>
+        </EntitySet>
+        <EntitySet Name="POItems" EntityType="CatalogService.POItems">
+          <NavigationPropertyBinding Path="CURRENCY" Target="Currencies"/>
+          <NavigationPropertyBinding Path="PARENT_KEY" Target="POs"/>
+          <NavigationPropertyBinding Path="PRODUCT_GUID" Target="ProductSet"/>
+          <NavigationPropertyBinding Path="SiblingEntity" Target="POItems"/>
+        </EntitySet>
+        <EntitySet Name="ProductSet" EntityType="CatalogService.ProductSet">
+          <NavigationPropertyBinding Path="To_Items" Target="ItemView"/>
+        </EntitySet>
+        <EntitySet Name="Currencies" EntityType="CatalogService.Currencies">
+          <NavigationPropertyBinding Path="texts" Target="Currencies_texts"/>
+          <NavigationPropertyBinding Path="localized" Target="Currencies_texts"/>
+        </EntitySet>
+        <EntitySet Name="ItemView" EntityType="CatalogService.ItemView">
+          <NavigationPropertyBinding Path="CurrencyCode" Target="Currencies"/>
+        </EntitySet>
+        <EntitySet Name="Currencies_texts" EntityType="CatalogService.Currencies_texts"/>
+        <FunctionImport Name="getMostExpensiveOrder" Function="CatalogService.getMostExpensiveOrder" EntitySet="POs"/>
+        <FunctionImport Name="getOrderDefault" Function="CatalogService.getOrderDefault" EntitySet="POs"/>
+      </EntityContainer>
+      <EntityType Name="EmployeeSet">
+        <Key>
+          <PropertyRef Name="ID"/>
+        </Key>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="nameFirst" Type="Edm.String" MaxLength="40"/>
+        <Property Name="nameMiddle" Type="Edm.String" MaxLength="40"/>
+        <Property Name="nameLast" Type="Edm.String" MaxLength="40"/>
+        <Property Name="nameInitials" Type="Edm.String" MaxLength="40"/>
+        <Property Name="sex" Type="Edm.String" MaxLength="1"/>
+        <Property Name="language" Type="Edm.String" MaxLength="1"/>
+        <Property Name="phoneNumber" Type="Edm.String" MaxLength="30"/>
+        <Property Name="email" Type="Edm.String" MaxLength="255"/>
+        <Property Name="loginName" Type="Edm.String" MaxLength="32"/>
+        <NavigationProperty Name="currency" Type="CatalogService.Currencies">
+          <ReferentialConstraint Property="currency_code" ReferencedProperty="code"/>
+        </NavigationProperty>
+        <Property Name="currency_code" Type="Edm.String" MaxLength="3"/>
+        <Property Name="salaryAmount" Type="Edm.Decimal" Precision="10" Scale="2"/>
+        <Property Name="accountNumber" Type="Edm.String" MaxLength="16"/>
+        <Property Name="bankId" Type="Edm.String" MaxLength="40"/>
+        <Property Name="bankName" Type="Edm.String" MaxLength="64"/>
+      </EntityType>
+      <EntityType Name="BusinessPartnerSet">
+        <Key>
+          <PropertyRef Name="NODE_KEY"/>
+        </Key>
+        <Property Name="NODE_KEY" Type="Edm.String" MaxLength="32" Nullable="false"/>
+        <Property Name="BP_ROLE" Type="Edm.String" MaxLength="2"/>
+        <Property Name="EMAIL_ADDRESS" Type="Edm.String" MaxLength="105"/>
+        <Property Name="PHONE_NUMBER" Type="Edm.String" MaxLength="32"/>
+        <Property Name="FAX_NUMBER" Type="Edm.String" MaxLength="32"/>
+        <Property Name="WEB_ADDRESS" Type="Edm.String" MaxLength="44"/>
+        <NavigationProperty Name="ADDRESS_GUID" Type="CatalogService.AddressSet" Partner="businesspartner">
+          <ReferentialConstraint Property="ADDRESS_GUID_NODE_KEY" ReferencedProperty="NODE_KEY"/>
+        </NavigationProperty>
+        <Property Name="ADDRESS_GUID_NODE_KEY" Type="Edm.String" MaxLength="32"/>
+        <Property Name="BP_ID" Type="Edm.String" MaxLength="32"/>
+        <Property Name="COMPANY_NAME" Type="Edm.String" MaxLength="250"/>
+      </EntityType>
+      <EntityType Name="AddressSet">
+        <Key>
+          <PropertyRef Name="NODE_KEY"/>
+        </Key>
+        <Property Name="NODE_KEY" Type="Edm.String" MaxLength="32" Nullable="false"/>
+        <Property Name="CITY" Type="Edm.String" MaxLength="44"/>
+        <Property Name="POSTAL_CODE" Type="Edm.String" MaxLength="8"/>
+        <Property Name="STREET" Type="Edm.String" MaxLength="44"/>
+        <Property Name="BUILDING" Type="Edm.String" MaxLength="128"/>
+        <Property Name="COUNTRY" Type="Edm.String" MaxLength="44"/>
+        <Property Name="ADDRESS_TYPE" Type="Edm.String" MaxLength="44"/>
+        <Property Name="VAL_START_DATE" Type="Edm.Date"/>
+        <Property Name="VAL_END_DATE" Type="Edm.Date"/>
+        <Property Name="LATITUDE" Type="Edm.Decimal" Scale="variable"/>
+        <Property Name="LONGITUDE" Type="Edm.Decimal" Scale="variable"/>
+        <NavigationProperty Name="businesspartner" Type="CatalogService.BusinessPartnerSet" Partner="ADDRESS_GUID">
+          <ReferentialConstraint Property="NODE_KEY" ReferencedProperty="ADDRESS_GUID_NODE_KEY"/>
+        </NavigationProperty>
+      </EntityType>
+      <EntityType Name="POs">
+        <Key>
+          <PropertyRef Name="ID"/>
+          <PropertyRef Name="NODE_KEY"/>
+          <PropertyRef Name="IsActiveEntity"/>
+        </Key>
+        <NavigationProperty Name="CURRENCY" Type="CatalogService.Currencies">
+          <ReferentialConstraint Property="CURRENCY_code" ReferencedProperty="code"/>
+        </NavigationProperty>
+        <Property Name="CURRENCY_code" Type="Edm.String" MaxLength="3"/>
+        <Property Name="GROSS_AMOUNT" Type="Edm.Decimal" Precision="10" Scale="2"/>
+        <Property Name="NET_AMOUNT" Type="Edm.Decimal" Precision="10" Scale="2"/>
+        <Property Name="TAX_AMOUNT" Type="Edm.Decimal" Precision="10" Scale="2"/>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="NODE_KEY" Type="Edm.String" MaxLength="32" Nullable="false"/>
+        <Property Name="PO_ID" Type="Edm.String" MaxLength="40"/>
+        <NavigationProperty Name="PARTNER_GUID" Type="CatalogService.BusinessPartnerSet">
+          <ReferentialConstraint Property="PARTNER_GUID_NODE_KEY" ReferencedProperty="NODE_KEY"/>
+        </NavigationProperty>
+        <Property Name="PARTNER_GUID_NODE_KEY" Type="Edm.String" MaxLength="32"/>
+        <Property Name="LIFECYCLE_STATUS" Type="Edm.String" MaxLength="1"/>
+        <Property Name="OVERALL_STATUS" Type="Edm.String" MaxLength="1"/>
+        <NavigationProperty Name="Items" Type="Collection(CatalogService.POItems)" Partner="PARENT_KEY">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <Property Name="OverallStatusText" Type="Edm.String" MaxLength="10"/>
+        <Property Name="IconColor" Type="Edm.Int32"/>
+        <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>
+        <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
+        <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
+        <NavigationProperty Name="DraftAdministrativeData" Type="CatalogService.DraftAdministrativeData" ContainsTarget="true"/>
+        <NavigationProperty Name="SiblingEntity" Type="CatalogService.POs"/>
+        <Property Name="DraftMessages" Type="Collection(CatalogService.DRAFT_DraftAdministrativeData_DraftMessage)" Nullable="true"/>
+      </EntityType>
+      <EntityType Name="POItems">
+        <Key>
+          <PropertyRef Name="ID"/>
+          <PropertyRef Name="NODE_KEY"/>
+          <PropertyRef Name="IsActiveEntity"/>
+        </Key>
+        <NavigationProperty Name="CURRENCY" Type="CatalogService.Currencies">
+          <ReferentialConstraint Property="CURRENCY_code" ReferencedProperty="code"/>
+        </NavigationProperty>
+        <Property Name="CURRENCY_code" Type="Edm.String" MaxLength="3"/>
+        <Property Name="GROSS_AMOUNT" Type="Edm.Decimal" Precision="10" Scale="2"/>
+        <Property Name="NET_AMOUNT" Type="Edm.Decimal" Precision="10" Scale="2"/>
+        <Property Name="TAX_AMOUNT" Type="Edm.Decimal" Precision="10" Scale="2"/>
+        <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="NODE_KEY" Type="Edm.String" MaxLength="32" Nullable="false"/>
+        <NavigationProperty Name="PARENT_KEY" Type="CatalogService.POs" Partner="Items">
+          <ReferentialConstraint Property="PARENT_KEY_ID" ReferencedProperty="ID"/>
+          <ReferentialConstraint Property="PARENT_KEY_NODE_KEY" ReferencedProperty="NODE_KEY"/>
+        </NavigationProperty>
+        <Property Name="PARENT_KEY_ID" Type="Edm.Guid"/>
+        <Property Name="PARENT_KEY_NODE_KEY" Type="Edm.String" MaxLength="32"/>
+        <Property Name="PO_ITEM_POS" Type="Edm.Int32"/>
+        <NavigationProperty Name="PRODUCT_GUID" Type="CatalogService.ProductSet">
+          <ReferentialConstraint Property="PRODUCT_GUID_NODE_KEY" ReferencedProperty="ProductId"/>
+        </NavigationProperty>
+        <Property Name="PRODUCT_GUID_NODE_KEY" Type="Edm.String" MaxLength="32"/>
+        <Property Name="IsActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="true"/>
+        <Property Name="HasActiveEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
+        <Property Name="HasDraftEntity" Type="Edm.Boolean" Nullable="false" DefaultValue="false"/>
+        <NavigationProperty Name="DraftAdministrativeData" Type="CatalogService.DraftAdministrativeData" ContainsTarget="true"/>
+        <NavigationProperty Name="SiblingEntity" Type="CatalogService.POItems"/>
+        <Property Name="DraftMessages" Type="Collection(CatalogService.DRAFT_DraftAdministrativeData_DraftMessage)" Nullable="true"/>
+      </EntityType>
+      <EntityType Name="ProductSet">
+        <Key>
+          <PropertyRef Name="ProductId"/>
+        </Key>
+        <Property Name="ProductId" Type="Edm.String" MaxLength="32" Nullable="false"/>
+        <Property Name="ProductName" Type="Edm.String" MaxLength="255"/>
+        <Property Name="Category" Type="Edm.String" MaxLength="32"/>
+        <Property Name="SupplierId" Type="Edm.String" MaxLength="32"/>
+        <Property Name="SupplierName" Type="Edm.String" MaxLength="250"/>
+        <Property Name="Country" Type="Edm.String" MaxLength="44"/>
+        <NavigationProperty Name="To_Items" Type="Collection(CatalogService.ItemView)"/>
+      </EntityType>
+      <EntityType Name="Currencies">
+        <Key>
+          <PropertyRef Name="code"/>
+        </Key>
+        <Property Name="name" Type="Edm.String" MaxLength="255"/>
+        <Property Name="descr" Type="Edm.String" MaxLength="1000"/>
+        <Property Name="code" Type="Edm.String" MaxLength="3" Nullable="false"/>
+        <Property Name="symbol" Type="Edm.String" MaxLength="5"/>
+        <Property Name="minorUnit" Type="Edm.Int16"/>
+        <NavigationProperty Name="texts" Type="Collection(CatalogService.Currencies_texts)">
+          <OnDelete Action="Cascade"/>
+        </NavigationProperty>
+        <NavigationProperty Name="localized" Type="CatalogService.Currencies_texts">
+          <ReferentialConstraint Property="code" ReferencedProperty="code"/>
+        </NavigationProperty>
+      </EntityType>
+      <EntityType Name="ItemView">
+        <Key>
+          <PropertyRef Name="SupplierId"/>
+          <PropertyRef Name="ProductKey"/>
+        </Key>
+        <Property Name="SupplierId" Type="Edm.String" MaxLength="32" Nullable="false"/>
+        <Property Name="ProductKey" Type="Edm.String" MaxLength="32" Nullable="false"/>
+        <Property Name="GrossAmount" Type="Edm.Decimal" Precision="10" Scale="2"/>
+        <Property Name="NetAmount" Type="Edm.Decimal" Precision="10" Scale="2"/>
+        <Property Name="TaxAmount" Type="Edm.Decimal" Precision="10" Scale="2"/>
+        <NavigationProperty Name="CurrencyCode" Type="CatalogService.Currencies">
+          <ReferentialConstraint Property="CurrencyCode_code" ReferencedProperty="code"/>
+        </NavigationProperty>
+        <Property Name="CurrencyCode_code" Type="Edm.String" MaxLength="3"/>
+        <Property Name="Status" Type="Edm.String" MaxLength="1"/>
+      </EntityType>
+      <EntityType Name="DraftAdministrativeData">
+        <Key>
+          <PropertyRef Name="DraftUUID"/>
+        </Key>
+        <Property Name="DraftUUID" Type="Edm.Guid" Nullable="false"/>
+        <Property Name="CreationDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="CreatedByUser" Type="Edm.String" MaxLength="256"/>
+        <Property Name="DraftIsCreatedByMe" Type="Edm.Boolean"/>
+        <Property Name="LastChangeDateTime" Type="Edm.DateTimeOffset" Precision="7"/>
+        <Property Name="LastChangedByUser" Type="Edm.String" MaxLength="256"/>
+        <Property Name="InProcessByUser" Type="Edm.String" MaxLength="256"/>
+        <Property Name="DraftIsProcessedByMe" Type="Edm.Boolean"/>
+      </EntityType>
+      <EntityType Name="Currencies_texts">
+        <Key>
+          <PropertyRef Name="locale"/>
+          <PropertyRef Name="code"/>
+        </Key>
+        <Property Name="locale" Type="Edm.String" MaxLength="14" Nullable="false"/>
+        <Property Name="name" Type="Edm.String" MaxLength="255"/>
+        <Property Name="descr" Type="Edm.String" MaxLength="1000"/>
+        <Property Name="code" Type="Edm.String" MaxLength="3" Nullable="false"/>
+      </EntityType>
+      <ComplexType Name="DRAFT_DraftAdministrativeData_DraftMessage">
+        <Property Name="code" Type="Edm.String"/>
+        <Property Name="message" Type="Edm.String"/>
+        <Property Name="target" Type="Edm.String"/>
+        <Property Name="additionalTargets" Type="Collection(Edm.String)" Nullable="true"/>
+        <Property Name="transition" Type="Edm.Boolean"/>
+        <Property Name="numericSeverity" Type="Edm.Byte"/>
+        <Property Name="longtextUrl" Type="Edm.String"/>
+      </ComplexType>
+      <Action Name="boost" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="CatalogService.POs"/>
+        <ReturnType Type="CatalogService.POs"/>
+      </Action>
+      <Action Name="setDelivered" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="CatalogService.POs"/>
+        <ReturnType Type="CatalogService.POs"/>
+      </Action>
+      <Action Name="draftPrepare" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="CatalogService.POs"/>
+        <Parameter Name="SideEffectsQualifier" Type="Edm.String"/>
+        <ReturnType Type="CatalogService.POs"/>
+      </Action>
+      <Action Name="draftPrepare" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="CatalogService.POItems"/>
+        <Parameter Name="SideEffectsQualifier" Type="Edm.String"/>
+        <ReturnType Type="CatalogService.POItems"/>
+      </Action>
+      <Action Name="draftActivate" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="CatalogService.POs"/>
+        <ReturnType Type="CatalogService.POs"/>
+      </Action>
+      <Action Name="draftEdit" IsBound="true" EntitySetPath="in">
+        <Parameter Name="in" Type="CatalogService.POs"/>
+        <Parameter Name="PreserveChanges" Type="Edm.Boolean"/>
+        <ReturnType Type="CatalogService.POs"/>
+      </Action>
+      <Function Name="getMostExpensiveOrder" IsBound="false" IsComposable="false">
+        <ReturnType Type="CatalogService.POs"/>
+      </Function>
+      <Function Name="getOrderDefault" IsBound="false" IsComposable="false">
+        <ReturnType Type="CatalogService.POs"/>
+      </Function>
+      <Annotations Target="CatalogService.EntityContainer">
+        <Annotation Term="Common.AddressViaNavigationPath" Bool="true"/>
+      </Annotations>
+      <Annotations Target="CatalogService.EmployeeSet/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="CatalogService.EmployeeSet/sex">
+        <Annotation Term="Validation.AllowedValues">
+          <Collection>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="male"/>
+              <PropertyValue Property="Value" String="M"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="female"/>
+              <PropertyValue Property="Value" String="F"/>
+            </Record>
+            <Record Type="Validation.AllowedValue">
+              <Annotation Term="Core.SymbolicName" String="undisclosed"/>
+              <PropertyValue Property="Value" String="U"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="CatalogService.EmployeeSet/phoneNumber">
+        <Annotation Term="Validation.Pattern" String="/^\+?[1-9]\d{0,2}[-\s]?\d{4,14}$/"/>
+      </Annotations>
+      <Annotations Target="CatalogService.EmployeeSet/currency">
+        <Annotation Term="Common.Label" String="{i18n>Currency}"/>
+        <Annotation Term="Core.Description" String="{i18n>CurrencyCode.Description}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.EmployeeSet/currency_code">
+        <Annotation Term="Common.Label" String="{i18n>Currency}"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="Label" String="{i18n>Currency}"/>
+            <PropertyValue Property="CollectionPath" String="Currencies"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="currency_code"/>
+                  <PropertyValue Property="ValueListProperty" String="code"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="name"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Core.Description" String="{i18n>CurrencyCode.Description}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.BusinessPartnerSet">
+        <Annotation Term="UI.Identification">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="COMPANY_NAME"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="CatalogService.BusinessPartnerSet/NODE_KEY">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_BPKEY}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.BusinessPartnerSet/ADDRESS_GUID">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_ADDRKEY}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.BusinessPartnerSet/ADDRESS_GUID_NODE_KEY">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_ADDRKEY}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.BusinessPartnerSet/BP_ID">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_BPID}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.BusinessPartnerSet/COMPANY_NAME">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_COMPANY}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.AddressSet/NODE_KEY">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_ADDRKEY}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.AddressSet/COUNTRY">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_COUNTRY}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POs">
+        <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection>
+                <NavigationPropertyPath></NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>DraftMessages</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.Messages" Path="DraftMessages"/>
+        <Annotation Term="UI.SelectionFields">
+          <Collection>
+            <PropertyPath>PO_ID</PropertyPath>
+            <PropertyPath>PARTNER_GUID/COMPANY_NAME</PropertyPath>
+            <PropertyPath>PARTNER_GUID/ADDRESS_GUID/COUNTRY</PropertyPath>
+            <PropertyPath>GROSS_AMOUNT</PropertyPath>
+            <PropertyPath>CURRENCY_code</PropertyPath>
+            <PropertyPath>OVERALL_STATUS</PropertyPath>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PO_ID"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PARTNER_GUID/COMPANY_NAME"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PARTNER_GUID/ADDRESS_GUID/COUNTRY"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="GROSS_AMOUNT"/>
+            </Record>
+            <Record Type="UI.DataFieldForAction">
+              <PropertyValue Property="Label" String="boost"/>
+              <PropertyValue Property="Inline" Bool="true"/>
+              <PropertyValue Property="Action" String="CatalogService.boost"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="CURRENCY_code"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Criticality" Path="IconColor"/>
+              <PropertyValue Property="Value" Path="OverallStatusText"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="Purchase order"/>
+            <PropertyValue Property="TypeNamePlural" String="Purchase orders"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="PO_ID"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="PARTNER_GUID/COMPANY_NAME"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="ImageUrl" String="https://upload.wikimedia.org/wikipedia/commons/4/43/HP_logo_2008.svg"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.Facets">
+          <Collection>
+            <Record Type="UI.CollectionFacet">
+              <PropertyValue Property="Label" String="General Information"/>
+              <PropertyValue Property="Facets">
+                <Collection>
+                  <Record Type="UI.ReferenceFacet">
+                    <PropertyValue Property="Label" String="Order Details"/>
+                    <PropertyValue Property="Target" AnnotationPath="@UI.Identification"/>
+                  </Record>
+                  <Record Type="UI.ReferenceFacet">
+                    <PropertyValue Property="Label" String="Configuration Details"/>
+                    <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#Spiderman"/>
+                  </Record>
+                  <Record Type="UI.ReferenceFacet">
+                    <PropertyValue Property="Label" String="Status Info"/>
+                    <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#Superman"/>
+                  </Record>
+                </Collection>
+              </PropertyValue>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Label" String="Order Items"/>
+              <PropertyValue Property="Target" AnnotationPath="Items/@UI.LineItem"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.Identification">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PO_ID"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PARTNER_GUID_NODE_KEY"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="LIFECYCLE_STATUS"/>
+            </Record>
+            <Record Type="UI.DataFieldForAction">
+              <PropertyValue Property="Label" String="Akshay Submit"/>
+              <PropertyValue Property="Action" String="CatalogService.setDelivered"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="Spiderman">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Label" String="Pricing"/>
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="GROSS_AMOUNT"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="NET_AMOUNT"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="TAX_AMOUNT"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="Superman">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Label" String="Status Info"/>
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="CURRENCY_code"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="OVERALL_STATUS"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="CatalogService.EntityContainer/POs">
+        <Annotation Term="Common.DefaultValuesFunction" String="getOrderDefault"/>
+        <Annotation Term="Common.DraftRoot">
+          <Record Type="Common.DraftRootType">
+            <PropertyValue Property="ActivationAction" String="CatalogService.draftActivate"/>
+            <PropertyValue Property="EditAction" String="CatalogService.draftEdit"/>
+            <PropertyValue Property="PreparationAction" String="CatalogService.draftPrepare"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection>
+                <NavigationPropertyPath></NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>DraftMessages</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="CatalogService.POs/CURRENCY">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_CURR}"/>
+        <Annotation Term="Core.Description" String="{i18n>CurrencyCode.Description}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POs/CURRENCY_code">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_CURR}"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="Label" String="{i18n>XLBL_CURR}"/>
+            <PropertyValue Property="CollectionPath" String="Currencies"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="CURRENCY_code"/>
+                  <PropertyValue Property="ValueListProperty" String="code"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="name"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Core.Description" String="{i18n>CurrencyCode.Description}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POs/GROSS_AMOUNT">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_GROSS}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POs/NET_AMOUNT">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_NET}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POs/TAX_AMOUNT">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_TAX}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POs/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POs/PO_ID">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_POID}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POs/PARTNER_GUID">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_BPKEY}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POs/PARTNER_GUID_NODE_KEY">
+        <Annotation Term="Common.Text" Path="PARTNER_GUID/COMPANY_NAME"/>
+        <Annotation Term="Common.Label" String="{i18n>XLBL_BPKEY}"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="Label" String="{i18n>XLBL_BPKEY}"/>
+            <PropertyValue Property="CollectionPath" String="BusinessPartnerSet"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="PARTNER_GUID_NODE_KEY"/>
+                  <PropertyValue Property="ValueListProperty" String="NODE_KEY"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="COMPANY_NAME"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="CatalogService.POs/LIFECYCLE_STATUS">
+        <Annotation Term="Common.Label" String="{i18n>LIFESTATUS}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POs/OVERALL_STATUS">
+        <Annotation Term="Common.Text" Path="OverallStatusText"/>
+        <Annotation Term="Common.Label" String="{i18n>OVERALLSTATUS}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POs/OverallStatusText">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POs/IconColor">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POs/IsActiveEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POs/HasActiveEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POs/HasDraftEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POs/DraftAdministrativeData">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POs/DraftMessages">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POItems">
+        <Annotation Term="UI.LineItem">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PO_ITEM_POS"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PRODUCT_GUID_NODE_KEY"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="GROSS_AMOUNT"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="CURRENCY_code"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="TAX_AMOUNT"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="NET_AMOUNT"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.HeaderInfo">
+          <Record Type="UI.HeaderInfoType">
+            <PropertyValue Property="TypeName" String="Order Item"/>
+            <PropertyValue Property="TypeNamePlural" String="Order Items"/>
+            <PropertyValue Property="Title">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="PO_ITEM_POS"/>
+              </Record>
+            </PropertyValue>
+            <PropertyValue Property="Description">
+              <Record Type="UI.DataField">
+                <PropertyValue Property="Value" Path="PRODUCT_GUID/ProductName"/>
+              </Record>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="UI.Facets">
+          <Collection>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Label" String="Item Details"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.Identification"/>
+            </Record>
+            <Record Type="UI.ReferenceFacet">
+              <PropertyValue Property="Label" String="Product Details"/>
+              <PropertyValue Property="Target" AnnotationPath="@UI.FieldGroup#ProdInfo"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.Identification">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PO_ITEM_POS"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="PRODUCT_GUID_NODE_KEY"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="GROSS_AMOUNT"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="NET_AMOUNT"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="TAX_AMOUNT"/>
+            </Record>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="CURRENCY_code"/>
+            </Record>
+          </Collection>
+        </Annotation>
+        <Annotation Term="UI.FieldGroup" Qualifier="ProdInfo">
+          <Record Type="UI.FieldGroupType">
+            <PropertyValue Property="Label" String="Product Info"/>
+            <PropertyValue Property="Data">
+              <Collection>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="PRODUCT_GUID/ProductId"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="PRODUCT_GUID/ProductName"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="PRODUCT_GUID/Category"/>
+                </Record>
+                <Record Type="UI.DataField">
+                  <PropertyValue Property="Value" Path="PRODUCT_GUID/SupplierName"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection>
+                <NavigationPropertyPath></NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>DraftMessages</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.Messages" Path="DraftMessages"/>
+      </Annotations>
+      <Annotations Target="CatalogService.EntityContainer/POItems">
+        <Annotation Term="Common.DraftNode">
+          <Record Type="Common.DraftNodeType">
+            <PropertyValue Property="PreparationAction" String="CatalogService.draftPrepare"/>
+          </Record>
+        </Annotation>
+        <Annotation Term="Common.SideEffects" Qualifier="alwaysFetchMessages">
+          <Record Type="Common.SideEffectsType">
+            <PropertyValue Property="SourceEntities">
+              <Collection>
+                <NavigationPropertyPath></NavigationPropertyPath>
+              </Collection>
+            </PropertyValue>
+            <PropertyValue Property="TargetProperties">
+              <Collection>
+                <String>DraftMessages</String>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="CatalogService.POItems/CURRENCY">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_CURR}"/>
+        <Annotation Term="Core.Description" String="{i18n>CurrencyCode.Description}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POItems/CURRENCY_code">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_CURR}"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="Label" String="{i18n>XLBL_CURR}"/>
+            <PropertyValue Property="CollectionPath" String="Currencies"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="CURRENCY_code"/>
+                  <PropertyValue Property="ValueListProperty" String="code"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="name"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Core.Description" String="{i18n>CurrencyCode.Description}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POItems/GROSS_AMOUNT">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_GROSS}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POItems/NET_AMOUNT">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_NET}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POItems/TAX_AMOUNT">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_TAX}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POItems/ID">
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POItems/PARENT_KEY">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_POID}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POItems/PARENT_KEY_ID">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_POID}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POItems/PARENT_KEY_NODE_KEY">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_POID}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POItems/PO_ITEM_POS">
+        <Annotation Term="Common.Label" String="{i18n>ITEMPOS}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POItems/PRODUCT_GUID">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_PRODKEY}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POItems/PRODUCT_GUID_NODE_KEY">
+        <Annotation Term="Common.Text" Path="PRODUCT_GUID/ProductName"/>
+        <Annotation Term="Common.Label" String="{i18n>XLBL_PRODKEY}"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="Label" String="{i18n>XLBL_PRODKEY}"/>
+            <PropertyValue Property="CollectionPath" String="ProductSet"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="PRODUCT_GUID_NODE_KEY"/>
+                  <PropertyValue Property="ValueListProperty" String="ProductId"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="ProductName"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="CatalogService.POItems/IsActiveEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POItems/HasActiveEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POItems/HasDraftEntity">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POItems/DraftAdministrativeData">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+      </Annotations>
+      <Annotations Target="CatalogService.POItems/DraftMessages">
+        <Annotation Term="Core.Computed" Bool="true"/>
+      </Annotations>
+      <Annotations Target="CatalogService.ProductSet">
+        <Annotation Term="UI.Identification">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="ProductName"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="CatalogService.ProductSet/ProductId">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_PRODKEY}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.ProductSet/ProductName">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_PRODDESC}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.ProductSet/Category">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_PRODCAT}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.ProductSet/SupplierId">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_BPID}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.ProductSet/SupplierName">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_COMPANY}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.ProductSet/Country">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_COUNTRY}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.Currencies">
+        <Annotation Term="UI.Identification">
+          <Collection>
+            <Record Type="UI.DataField">
+              <PropertyValue Property="Value" Path="name"/>
+            </Record>
+          </Collection>
+        </Annotation>
+      </Annotations>
+      <Annotations Target="CatalogService.Currencies/name">
+        <Annotation Term="Common.Label" String="{i18n>Name}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.Currencies/descr">
+        <Annotation Term="Common.Label" String="{i18n>Description}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.Currencies/code">
+        <Annotation Term="Common.Text" Path="name"/>
+        <Annotation Term="Common.Label" String="{i18n>CurrencyCode}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.Currencies/symbol">
+        <Annotation Term="Common.Label" String="{i18n>CurrencySymbol}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.Currencies/minorUnit">
+        <Annotation Term="Common.Label" String="{i18n>CurrencyMinorUnit}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.ItemView/SupplierId">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_BPKEY}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.ItemView/ProductKey">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_PRODKEY}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.ItemView/GrossAmount">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_GROSS}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.ItemView/NetAmount">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_NET}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.ItemView/TaxAmount">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_TAX}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.ItemView/CurrencyCode">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_CURR}"/>
+        <Annotation Term="Core.Description" String="{i18n>CurrencyCode.Description}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.ItemView/CurrencyCode_code">
+        <Annotation Term="Common.Label" String="{i18n>XLBL_CURR}"/>
+        <Annotation Term="Common.ValueList">
+          <Record Type="Common.ValueListType">
+            <PropertyValue Property="Label" String="{i18n>XLBL_CURR}"/>
+            <PropertyValue Property="CollectionPath" String="Currencies"/>
+            <PropertyValue Property="Parameters">
+              <Collection>
+                <Record Type="Common.ValueListParameterInOut">
+                  <PropertyValue Property="LocalDataProperty" PropertyPath="CurrencyCode_code"/>
+                  <PropertyValue Property="ValueListProperty" String="code"/>
+                </Record>
+                <Record Type="Common.ValueListParameterDisplayOnly">
+                  <PropertyValue Property="ValueListProperty" String="name"/>
+                </Record>
+              </Collection>
+            </PropertyValue>
+          </Record>
+        </Annotation>
+        <Annotation Term="Core.Description" String="{i18n>CurrencyCode.Description}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.ItemView/Status">
+        <Annotation Term="Common.Label" String="{i18n>OVERALLSTATUS}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.DraftAdministrativeData">
+        <Annotation Term="Common.Label" String="{i18n>Draft_DraftAdministrativeData}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.DraftAdministrativeData/DraftUUID">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>Draft_DraftUUID}"/>
+        <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+      </Annotations>
+      <Annotations Target="CatalogService.DraftAdministrativeData/CreationDateTime">
+        <Annotation Term="Common.Label" String="{i18n>Draft_CreationDateTime}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.DraftAdministrativeData/CreatedByUser">
+        <Annotation Term="Common.Label" String="{i18n>Draft_CreatedByUser}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.DraftAdministrativeData/DraftIsCreatedByMe">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>Draft_DraftIsCreatedByMe}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.DraftAdministrativeData/LastChangeDateTime">
+        <Annotation Term="Common.Label" String="{i18n>Draft_LastChangeDateTime}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.DraftAdministrativeData/LastChangedByUser">
+        <Annotation Term="Common.Label" String="{i18n>Draft_LastChangedByUser}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.DraftAdministrativeData/InProcessByUser">
+        <Annotation Term="Common.Label" String="{i18n>Draft_InProcessByUser}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.DraftAdministrativeData/DraftIsProcessedByMe">
+        <Annotation Term="UI.Hidden" Bool="true"/>
+        <Annotation Term="Common.Label" String="{i18n>Draft_DraftIsProcessedByMe}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.Currencies_texts/locale">
+        <Annotation Term="Common.Label" String="{i18n>LanguageCode}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.Currencies_texts/name">
+        <Annotation Term="Common.Label" String="{i18n>Name}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.Currencies_texts/descr">
+        <Annotation Term="Common.Label" String="{i18n>Description}"/>
+      </Annotations>
+      <Annotations Target="CatalogService.Currencies_texts/code">
+        <Annotation Term="Common.Text" Path="name"/>
+        <Annotation Term="Common.Label" String="{i18n>CurrencyCode}"/>
+      </Annotations>
+    </Schema>
+  </edmx:DataServices>
+</edmx:Edmx>

@@ -1,0 +1,8 @@
+VIEW localized_akshay_myviews_CDSViews_ProductHelpView AS SELECT
+  product_0.PRODUCT_ID AS ProductId,
+  product_0.DESCRIPTION AS Description,
+  product_0.CATEGORY AS Category,
+  product_0.PRICE AS Price,
+  product_0.CURRENCY_CODE AS CurrencyCode,
+  SUPPLIER_GUID_1.COMPANY_NAME AS SupplierName
+FROM (localized_akshay_db_master_product AS product_0 LEFT JOIN akshay_db_master_businesspartner AS SUPPLIER_GUID_1 ON product_0.SUPPLIER_GUID_NODE_KEY = SUPPLIER_GUID_1.NODE_KEY)

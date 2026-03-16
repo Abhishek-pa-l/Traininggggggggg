@@ -1,0 +1,15 @@
+VIEW akshay_myviews_CDSViews_POWorklist AS SELECT
+  purchaseorder_0.PO_ID AS PurchaseOrderId,
+  Items_1.PO_ITEM_POS AS ItemPosition,
+  PARTNER_GUID_3.BP_ID AS PartnerId,
+  PARTNER_GUID_3.COMPANY_NAME AS CompanyName,
+  Items_1.GROSS_AMOUNT AS GrossAmount,
+  Items_1.NET_AMOUNT AS NetAmount,
+  Items_1.TAX_AMOUNT AS TaxAmount,
+  Items_1.CURRENCY_code AS CurrencyCode_code,
+  purchaseorder_0.OVERALL_STATUS AS Status,
+  PRODUCT_GUID_2.CATEGORY AS Category,
+  PRODUCT_GUID_2.DESCRIPTION AS ProductName,
+  ADDRESS_GUID_4.COUNTRY AS Country,
+  ADDRESS_GUID_4.CITY AS City
+FROM ((((akshay_db_transaction_purchaseorder AS purchaseorder_0 LEFT JOIN akshay_db_transaction_poitems AS Items_1 ON ((Items_1.PARENT_KEY_ID = purchaseorder_0.ID) AND (Items_1.PARENT_KEY_NODE_KEY = purchaseorder_0.NODE_KEY))) LEFT JOIN akshay_db_master_product AS PRODUCT_GUID_2 ON Items_1.PRODUCT_GUID_NODE_KEY = PRODUCT_GUID_2.NODE_KEY) LEFT JOIN akshay_db_master_businesspartner AS PARTNER_GUID_3 ON purchaseorder_0.PARTNER_GUID_NODE_KEY = PARTNER_GUID_3.NODE_KEY) LEFT JOIN akshay_db_master_address AS ADDRESS_GUID_4 ON PARTNER_GUID_3.ADDRESS_GUID_NODE_KEY = ADDRESS_GUID_4.NODE_KEY)

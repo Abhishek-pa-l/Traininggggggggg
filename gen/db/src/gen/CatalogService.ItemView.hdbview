@@ -1,0 +1,9 @@
+VIEW CatalogService_ItemView AS SELECT
+  ItemView_0.SupplierId,
+  ItemView_0.ProductKey,
+  ItemView_0.GrossAmount,
+  ItemView_0.NetAmount,
+  ItemView_0.TaxAmount,
+  ItemView_0.CurrencyCode_code,
+  ItemView_0.Status
+FROM akshay_myviews_CDSViews_ItemView AS ItemView_0

@@ -1,0 +1,7 @@
+VIEW akshay_myviews_CDSViews_CProductSalesAnalytics AS SELECT
+  ProductView_0.ProductName,
+  ProductView_0.Country,
+  round(sum(To_Items_1.GrossAmount), 2) AS TotalPurchaseAmount,
+  To_Items_1.CurrencyCode_code
+FROM (akshay_myviews_CDSViews_ProductView AS ProductView_0 LEFT JOIN akshay_myviews_CDSViews_ItemView AS To_Items_1 ON To_Items_1.ProductKey = ProductView_0.ProductId)
+GROUP BY ProductView_0.ProductName, ProductView_0.Country, To_Items_1.CurrencyCode_code

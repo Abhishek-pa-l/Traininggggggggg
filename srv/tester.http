@@ -1,0 +1,155 @@
+### GET the Service document
+http://localhost:4004/odata/v4/CatalogService
+Authorization: Basic yogi
+
+### GET the metadata of the service 
+http://localhost:4004/odata/v4/CatalogService/$metadata
+
+### GET call to show all employees data 
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet
+Authorization: Basic yogi
+
+### Get the count of the employees - $count
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet/$count
+Authorization: Basic yashu:
+
+###
+http://localhost:4004/odata/v4/CatalogService/getDummy(email='akshay@gmail.com')
+Authorization: Basic yogi:
+
+### GET call with pagination - $top , $skip
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet?$top=1&$skip=1
+
+### GET call to select few fields - $select
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet?$select=nameFirst,nameLast
+
+###GET call with filtering - $filter
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet?$filter=sex eq 'M'
+
+###GET call to load single employee data with use id
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet/e2222222-2222-2222-2222-222222222222
+
+### Another techinque to GET call to load single employee data with use id
+http://localhost:4004/odata/v4/CatalogService/EmployeeSet('e2222222-2222-2222-2222-222222222222')
+
+### POST - to create new employee
+POST http://localhost:4004/odata/v4/CatalogService/EmployeeSet
+Content-Type: application/json
+
+{
+  "nameFirst": "Raman",
+  "nameMiddle": null,
+  "nameLast": "Pal",
+  "nameInitials": "Mr",
+  "sex": "M",
+  "language": null,
+  "phoneNumber": null,
+  "email": "raman@gmail.com",
+  "loginName": "raman",
+  "currency_code": "Eur",
+  "salaryAmount": 4444,
+  "accountNumber": "45415552",
+  "bankId": "4745552",
+  "bankName": "State Bank of India"
+}
+
+### PATCH - to update data 
+PATCH http://localhost:4004/odata/v4/CatalogService/EmployeeSet/e2222222-2222-2222-2222-222222222222
+Content-Type: application/json
+
+{
+    "salaryAmount" : 10007770,
+    "currency_code": "INR"
+}
+
+### DELETE - to remove the employee
+DELETE http://localhost:4004/odata/v4/CatalogService/EmployeeSet/679bff36-33fa-4189-b06b-7ed987d349a7
+
+
+
+### GET the product data
+http://localhost:4004/odata/v4/CatalogService/ProductSet
+
+
+### GET single product data
+http://localhost:4004/odata/v4/CatalogService/ProductSet/p1111111-1111-1111-1111-111111111111
+
+
+###GET product and its order data
+http://localhost:4004/odata/v4/CatalogService/ProductSet/p1111111-1111-1111-1111-111111111111?$expand=To_Items
+
+
+###GET All purchase order
+http://localhost:4004/odata/v4/CatalogService/POs
+
+###GET single Purchase order data
+http://localhost:4004/odata/v4/CatalogService/POs/po111111-1111-1111-1111-111111111111
+
+###
+PATCH http://localhost:4004/odata/v4/CatalogService/POs/po111111-1111-1111-1111-111111111111
+Content-Type: application/json
+
+   {
+      "CURRENCY_code": "EUR",
+      "GROSS_AMOUNT": 11000,
+      "NET_AMOUNT": 5500,
+      "TAX_AMOUNT": 500,
+    }
+
+###GET purchase order and its order items data 
+http://localhost:4004/odata/v4/CatalogService/POs/po121111111111111111111111111111?$expand=Items 
+
+###POST call to insert Purchase order and PO Items together
+POST http://localhost:4004/odata/v4/CatalogService/POs
+Content-Type: application/json
+
+{
+  "CURRENCY_code": null,
+  "GROSS_AMOUNT": null,
+  "NET_AMOUNT": null,
+  "TAX_AMOUNT": null,
+  "NODE_KEY": "po121111111111111111111111111111",
+  "PO_ID": "PO1010",
+  "PARTNER_GUID_NODE_KEY": "b1111111111111111111111111111111",
+  "LIFECYCLE_STATUS": "N",
+  "OVERALL_STATUS": "A",
+  "Items": [
+    {
+      "CURRENCY_code": null,
+      "GROSS_AMOUNT": null,
+      "NET_AMOUNT": null,
+      "TAX_AMOUNT": null,
+      "NODE_KEY": "poi11111111111111111111111111123",
+      "PARENT_KEY_NODE_KEY": "po121111111111111111111111111111",
+      "PO_ITEM_POS": 1,
+      "PRODUCT_GUID_NODE_KEY": "p1111111111111111111111111111111"
+    },
+    {
+      "CURRENCY_code": null,
+      "GROSS_AMOUNT": null,
+      "NET_AMOUNT": null,
+      "TAX_AMOUNT": null,
+      "NODE_KEY": "poi22222222222222222222222222233",
+      "PARENT_KEY_NODE_KEY": "po121111111111111111111111111111",
+      "PO_ITEM_POS": 2,
+      "PRODUCT_GUID_NODE_KEY": "p2222222222222222222222222222222"
+    }
+  ]
+}
+
+
+###calling the function non instance bound
+http://localhost:4004/odata/v4/CatalogService/getMostExpensiveOrder()
+
+###Trigger the action with instance bound
+POST http://localhost:4004/odata/v4/CatalogService/POs/po111111111111111111111111111111/CatalogService.boost
+Authorization: Basic yogi:
+Content-Type: application/json
+
+{}
+
+
+###GET custom entity data 
+http://localhost:4004/odata/v4/my/EmployeeSrv
+
+##Test sap btp ci pipeline

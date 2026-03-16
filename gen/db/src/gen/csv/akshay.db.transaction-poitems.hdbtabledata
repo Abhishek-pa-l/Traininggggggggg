@@ -1,0 +1,31 @@
+{
+  "format_version": 1,
+  "imports": [
+    {
+      "target_table": "AKSHAY_DB_TRANSACTION_POITEMS",
+      "source_data": {
+        "data_type": "CSV",
+        "file_name": "akshay.db.transaction-poitems.csv",
+        "has_header": true,
+        "type_config": {
+          "delimiter": ","
+        }
+      },
+      "import_settings": {
+        "import_columns": [
+          "NODE_KEY",
+          "PARENT_KEY_NODE_KEY",
+          "PO_ITEM_POS",
+          "PRODUCT_GUID_NODE_KEY"
+        ],
+        "include_filter": []
+      },
+      "column_mappings": {
+        "NODE_KEY": "NODE_KEY",
+        "PARENT_KEY_NODE_KEY": "PARENT_KEY_NODE_KEY",
+        "PO_ITEM_POS": "PO_ITEM_POS",
+        "PRODUCT_GUID_NODE_KEY": "PRODUCT_GUID_NODE_KEY"
+      }
+    }
+  ]
+}
